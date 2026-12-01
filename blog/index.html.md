@@ -70,7 +70,7 @@ My work spans software development, automation and infrastructure, alongside [Tr
 
 My friends keep my reading list busy.
 
-### [Steve Spencer · Made this week](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site>)
+### [Steve Spencer · Made this week↗ ](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site>)
 
 What Steve built, what broke and what he tried next.
 
@@ -86,7 +86,7 @@ Our knowledge assistant can now call in a cleverer AI for a consultation
 
 An agent that sits in on my meetings
 
-### [Antonio Poggi · Writing](<https://antoniopoggi.com/writing/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site>)
+### [Antonio Poggi · Writing↗ ](<https://antoniopoggi.com/writing/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site>)
 
 Omniscope, AI you can check and the air Taranto breathes.
 
