@@ -34,8 +34,6 @@ You know the work and where it gets stuck. I bring experience in reporting, auto
 
 [Discuss your project on LinkedIn](<https://www.linkedin.com/in/mustafahafeez-dev>) [Email me about your project](<mailto:mustafa@mustafahafeez.com?subject=Project%20enquiry>)
 
-Office-floor sketch
-
 - **Mustafa:** Why do search clicks and app-store taps look exactly the same?
 
 - **Bobby:** Let’s trace both charts back to their inputs.
