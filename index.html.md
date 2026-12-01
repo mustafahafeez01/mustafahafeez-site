@@ -1,6 +1,6 @@
 # Hello, I am Mustafa.
 
-I help teams that are still doing too much work by hand. I joined Visokio in 2007 and now work on Omniscope, a data analytics platform, as a senior software engineer. My work spans reporting, automation and DevOps. I also build Travel Document Vault, my independent offline app for passports, visas and IDs.
+I’m a senior software engineer. I help teams simplify reporting, connect tools and automate work they still do by hand. I joined Visokio in 2007 and now work on Omniscope. I also build Travel Document Vault independently.
 
 [Get help with automation](<https://mustafahafeez.com/#services>) [Explore my work](<https://mustafahafeez.com/#selected-work>) [Connect on LinkedIn ](<https://www.linkedin.com/in/mustafahafeez-dev>)
 
@@ -26,13 +26,23 @@ My independent app for organising passports, visas and IDs, with expiry reminder
 
 Services
 
-## Bring me your data problem.
+## Join me at the Round Table.
 
-If you’re still doing the same work by hand every Monday, let’s talk. I can help simplify reporting, connect the tools you already use and automate repetitive tasks, so you have more time for the work that needs you.
+![A figure on a stone terrace looks towards a distant hall, beside a round table with rose inlay.](<https://mustafahafeez.com/assets/images/round-table-terrace-960.webp>)
 
-You know the work and where it gets stuck. I bring experience in reporting, automation and DevOps. Together we can pick a small place to start.
+![The historic Winchester Round Table](<https://mustafahafeez.com/assets/images/round-table-winchester.webp>)
 
-[Discuss your project on LinkedIn](<https://www.linkedin.com/in/mustafahafeez-dev>) [Email me about your project](<mailto:mustafa@mustafahafeez.com?subject=Project%20enquiry>)
+Historic table photograph by [Rs-nourse](<https://commons.wikimedia.org/wiki/File:King_Arthur%27s_Round_Table_at_Winchester_Castle,_Winchester,_Hampshire,_England.png>) , [CC BY-SA 4.0](<https://creativecommons.org/licenses/by-sa/4.0/>)  (resized).
+
+### Have a data problem?
+
+Tell me where the work gets stuck. We can start with one report, one integration or one task you’re still doing by hand.
+
+[Connect on LinkedIn](<https://www.linkedin.com/in/mustafahafeez-dev>) [Email me](<mailto:mustafa@mustafahafeez.com?subject=Project%20enquiry>)
+
+**Why the Round Table?**
+
+The stories of King Arthur and his knights were among my favourites growing up. I liked the idea of making room for different perspectives around one table.
 
 - **Mustafa:** Why do search clicks and app-store taps look exactly the same?
 
@@ -42,7 +52,7 @@ You know the work and where it gets stuck. I bring experience in reporting, auto
 
 - **Gary:** Mustafa, can you cross-check both totals in Omniscope’s Insight Explorer before we share the report?
 
-[Meet my AI collaborators](<https://mustafahafeez.com/about/#friends>)
+[Read the reporting article](<https://mustafahafeez.com/blog/ai-reporting-pipeline/>)
 
 ### Make reporting easier to repeat.
 
