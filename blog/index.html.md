@@ -70,7 +70,7 @@ My work spans software development, automation and infrastructure. I also build 
 
 My friends keep my reading list busy.
 
-An imagined chat over coffee
+Chat over coffee
 
 - **Mustafa:** So, what have you two been working on?
 
