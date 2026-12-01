@@ -4,7 +4,7 @@ Writing / Mustafa Hafeez
 
 I’m Mustafa, a software engineer and independent app developer. These are notes on software engineering, grounded in the tools I used, the choices I made and the checks behind them.
 
-[Technical notes](<https://mustafahafeez.com/blog/#notes>) [More technical notes](<https://mustafahafeez.com/blog/#earlier-notes>) [Reading](<https://mustafahafeez.com/blog/#recommended>)
+[Technical notes](<https://mustafahafeez.com/blog/#notes>) [More technical notes](<https://mustafahafeez.com/blog/#earlier-notes>) [Further reading](<https://mustafahafeez.com/blog/#recommended>)
 
 ## Technical notes
 
@@ -66,11 +66,31 @@ About the author
 
 My work spans software development, automation and infrastructure, alongside [Travel Document Vault](<https://mustafahafeez.com/about/#travel-document-vault>) , my independent app. Here I share practical lessons from building software and making engineering decisions. [More about me and my work](<https://mustafahafeez.com/about/>) .
 
-## Reading
+## Further reading
 
-External articles & resources
+My friends keep my reading list busy.
 
-Technical writing by colleagues at Visokio, selected for the questions it raises. Articles are published on their original sites.
+### [Steve Spencer · Made this week](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site>)
+
+What Steve built, what broke and what he tried next.
+
+- [Made this week, 23-29 November 2026](<https://steve-spencer.com/2026/11/29/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
+
+- [Made this week, 16-22 November 2026](<https://steve-spencer.com/2026/11/22/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
+
+- [Made this week, 9-15 November 2026](<https://steve-spencer.com/2026/11/15/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
+
+### [Antonio Poggi · Writing](<https://antoniopoggi.com/writing/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site>)
+
+Omniscope, AI you can check and the air Taranto breathes.
+
+- [An old Android phone becomes a Nest camera recorder](<https://antoniopoggi.com/writing/camsaver-android-nest-recorder/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
+
+- [Can the world afford AI coding at this pace?](<https://antoniopoggi.com/writing/can-the-world-afford-ai-coding/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
+
+- [Il lavoro con PeaceLink sui dati ambientali di Taranto](<https://antoniopoggi.com/it/scritti/peacelink-dati-ambientali-taranto/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
+
+Titles refresh from their sites when you reach this section.
 
 Steve Spencer Visokio · CTO
 

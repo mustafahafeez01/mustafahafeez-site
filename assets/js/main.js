@@ -294,3 +294,98 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
   });
  });
 })();
+
+// Keep the saved titles available while the live feeds refresh near the reading section.
+(() => {
+ const reading = document.querySelector('[data-colleague-reading]');
+ if (!reading) return;
+ const button = reading.querySelector('[data-load-feeds]');
+ const feeds = [...reading.querySelectorAll('[data-colleague-feed]')];
+ const atom = 'http://www.w3.org/2005/Atom';
+
+ function parseFeed(xml, feedUrl) {
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  const root = doc.documentElement;
+  if (root.localName !== 'feed' || root.namespaceURI !== atom) return [];
+  const seen = new Set();
+  const articles = [];
+  for (const entry of root.getElementsByTagNameNS(atom, 'entry')) {
+   const title = entry.getElementsByTagNameNS(atom, 'title')[0]?.textContent.trim();
+   const link = [...entry.getElementsByTagNameNS(atom, 'link')].find(node => ['alternate', null].includes(node.getAttribute('rel')));
+   const address = link?.getAttribute('href');
+   if (!title || !address) continue;
+   let href;
+   try {
+    href = new URL(address, feedUrl);
+   } catch {
+    continue;
+   }
+   if (href.origin !== feedUrl.origin || href.username || href.password || seen.has(href.href)) continue;
+   seen.add(href.href);
+   const date = entry.getElementsByTagNameNS(atom, 'published')[0] || entry.getElementsByTagNameNS(atom, 'updated')[0];
+   articles.push({title, href: href.href, date: Date.parse(date?.textContent) || 0});
+  }
+  return articles.sort((a, b) => b.date - a.date).slice(0, 3);
+ }
+
+ async function loadFeed(card, announce) {
+  const list = card.querySelector('[data-feed-articles]');
+  const status = card.querySelector('[data-feed-status]');
+  status.textContent = announce ? 'Loading latest articles…' : '';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 7000);
+  try {
+   const url = new URL(card.dataset.colleagueFeed);
+   const response = await fetch(url, {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    redirect: 'error',
+    signal: controller.signal
+   });
+   if (!response.ok) throw new Error('Feed unavailable');
+   const articles = parseFeed(await response.text(), url);
+   if (!articles.length) throw new Error('Feed has no readable articles');
+   const items = articles.map(article => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    const address = new URL(article.href);
+    const referral = new URL(card.querySelector('h3 a').href).searchParams;
+    referral.set('utm_content', referral.get('utm_content') + '_article');
+    for (const [key, value] of referral) address.searchParams.set(key, value);
+    link.href = address.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = article.title;
+    item.append(link);
+    return item;
+   });
+   const focused = list.contains(document.activeElement) ? document.activeElement.href : null;
+   list.replaceChildren(...items);
+   if (focused) {
+    const links = [...list.querySelectorAll('a')];
+    (links.find(link => link.href === focused) || links[0]).focus({preventScroll: true});
+   }
+   status.textContent = announce ? 'Latest articles loaded.' : '';
+  } catch {
+   if (announce) status.textContent = 'Could not refresh. The existing articles are still shown.';
+  } finally {
+   clearTimeout(timeout);
+  }
+ }
+
+ const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+  if (entries.some(entry => entry.isIntersecting)) void refresh(false);
+ }, {rootMargin: '0px 0px 160px 0px'}) : null;
+
+ async function refresh(announce) {
+  if (button.getAttribute('aria-disabled') === 'true') return;
+  observer?.disconnect();
+  button.setAttribute('aria-disabled', 'true');
+  await Promise.all(feeds.map(feed => loadFeed(feed, announce)));
+  button.removeAttribute('aria-disabled');
+ }
+
+ reading.querySelector('[data-feed-action]').hidden = false;
+ button.addEventListener('click', () => void refresh(true));
+ observer?.observe(reading);
+})();
