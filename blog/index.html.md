@@ -76,9 +76,15 @@ What Steve built, what broke and what he tried next.
 
 - [Made this week, 23-29 November 2026](<https://steve-spencer.com/2026/11/29/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
 
+Trying Inkling 2 Mini, a new open model, on my laptop
+
 - [Made this week, 16-22 November 2026](<https://steve-spencer.com/2026/11/22/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
 
+Our knowledge assistant can now call in a cleverer AI for a consultation
+
 - [Made this week, 9-15 November 2026](<https://steve-spencer.com/2026/11/15/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
+
+An agent that sits in on my meetings
 
 ### [Antonio Poggi · Writing](<https://antoniopoggi.com/writing/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site>)
 
@@ -86,43 +92,17 @@ Omniscope, AI you can check and the air Taranto breathes.
 
 - [An old Android phone becomes a Nest camera recorder](<https://antoniopoggi.com/writing/camsaver-android-nest-recorder/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
 
+Reuse an old Android phone to record a Nest camera stream, store motion clips and serve a local gallery. The…
+
 - [Can the world afford AI coding at this pace?](<https://antoniopoggi.com/writing/can-the-world-afford-ai-coding/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
+
+A measured coding-agent session exposed the gap between subscription pricing and list-price inference, then raised a harder question about AI…
 
 - [Il lavoro con PeaceLink sui dati ambientali di Taranto](<https://antoniopoggi.com/it/scritti/peacelink-dati-ambientali-taranto/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
 
-Titles refresh from their sites when you reach this section.
+Come il lavoro sui dati ambientali di Taranto è diventato un supporto continuativo alle attività civiche e istituzionali di PeaceLink.
 
-Steve Spencer Visokio · CTO
-
-### [Drinking from the AI firehose ](<https://visokio.com/2026/10/02/drinking-from-the-ai-firehose/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_ai_firehose>)
-
-The question worth taking from Steve’s chart is when to finish and review a task before opening another. Useful reading for developers trying to keep agent-assisted work manageable.
-
-[Read the full article ](<https://visokio.com/2026/10/02/drinking-from-the-ai-firehose/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_ai_firehose>)
-
-Antonio Poggi Visokio · COO
-
-### [Omniscope as a tool for AI agents ](<https://visokio.com/2026/08/03/omniscope-as-a-tool-for-ai-agents/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_agent_tools>)
-
-Before choosing an AI integration, ask what you will be able to change after the conversation ends. Antonio follows different ways of using a model through to the work left in Omniscope, making the comparison useful when deciding how to connect an agent.
-
-[Read the full article ](<https://visokio.com/2026/08/03/omniscope-as-a-tool-for-ai-agents/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_agent_tools>)
-
-Antonio Poggi antoniopoggi.com
-
-### [What Is Verifiable AI Analytics? ](<https://antoniopoggi.com/writing/what-is-verifiable-ai-analytics/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=writing_reading_verifiable_ai>)
-
-A convincing answer is easier to accept than to challenge. This is worth reading for the practical questions to ask before relying on AI-assisted analysis, especially when a number needs explaining to someone else.
-
-[Read the full article ](<https://antoniopoggi.com/writing/what-is-verifiable-ai-analytics/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=writing_reading_verifiable_ai>)
-
-Antonio Poggi antoniopoggi.com
-
-### [From CSV Prototype to Scheduled Data Application ](<https://antoniopoggi.com/writing/csv-prototype-to-scheduled-data-application/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=writing_reading_csv_prototype>)
-
-A scheduled run is only part of turning a prototype into something other people can depend on. This piece is a useful prompt to think about who will notice a failure, maintain the data and look after the result.
-
-[Read the full article ](<https://antoniopoggi.com/writing/csv-prototype-to-scheduled-data-application/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=writing_reading_csv_prototype>)
+Latest posts refresh when you reach this section.
 
 More from the team on the [Visokio blog](<https://visokio.com/blog/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog>)  and [LinkedIn](<https://www.linkedin.com/company/visokio/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_linkedin>) .
 

@@ -300,8 +300,28 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
  const reading = document.querySelector('[data-colleague-reading]');
  if (!reading) return;
  const button = reading.querySelector('[data-load-feeds]');
+ const progress = reading.querySelector('[data-feed-progress]');
  const feeds = [...reading.querySelectorAll('[data-colleague-feed]')];
  const atom = 'http://www.w3.org/2005/Atom';
+
+ function feedExcerpt(entry, useLeadHeading) {
+  const summary = entry.getElementsByTagNameNS(atom, 'summary')[0];
+  const template = document.createElement('template');
+  let text = summary?.textContent || '';
+  // Steve's summary describes the series. The first heading names this week's lead story.
+  if (useLeadHeading) {
+   const content = entry.getElementsByTagNameNS(atom, 'content')[0];
+   if (content?.getAttribute('type') !== 'html') return '';
+   template.innerHTML = content.textContent;
+   text = template.content.querySelector('h2')?.textContent || '';
+  } else if (summary?.getAttribute('type') === 'html') {
+   template.innerHTML = text;
+   template.content.querySelectorAll('script, style, template').forEach(node => node.remove());
+   text = template.content.textContent;
+  }
+  const words = text.trim().split(/\s+/);
+  return words.length > 20 ? words.slice(0, 20).join(' ') + '…' : words.join(' ');
+ }
 
  function parseFeed(xml, feedUrl) {
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
@@ -323,9 +343,11 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
    if (href.origin !== feedUrl.origin || href.username || href.password || seen.has(href.href)) continue;
    seen.add(href.href);
    const date = entry.getElementsByTagNameNS(atom, 'published')[0] || entry.getElementsByTagNameNS(atom, 'updated')[0];
-   articles.push({title, href: href.href, date: Date.parse(date?.textContent) || 0});
+   articles.push({title, href: href.href, date: Date.parse(date?.textContent) || 0, entry});
   }
-  return articles.sort((a, b) => b.date - a.date).slice(0, 3);
+  return articles.sort((a, b) => b.date - a.date).slice(0, 3).map(({title, href, entry}) => ({
+   title, href, excerpt: feedExcerpt(entry, feedUrl.hostname === 'steve-spencer.com')
+  }));
  }
 
  async function loadFeed(card, announce) {
@@ -357,6 +379,11 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
     link.rel = 'noopener noreferrer';
     link.textContent = article.title;
     item.append(link);
+    if (article.excerpt) {
+     const excerpt = document.createElement('p');
+     excerpt.textContent = article.excerpt;
+     item.append(excerpt);
+    }
     return item;
    });
    const focused = list.contains(document.activeElement) ? document.activeElement.href : null;
@@ -381,8 +408,13 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
   if (button.getAttribute('aria-disabled') === 'true') return;
   observer?.disconnect();
   button.setAttribute('aria-disabled', 'true');
-  await Promise.all(feeds.map(feed => loadFeed(feed, announce)));
-  button.removeAttribute('aria-disabled');
+  progress.textContent = 'Checking feeds…';
+  try {
+   await Promise.all(feeds.map(feed => loadFeed(feed, announce)));
+  } finally {
+   progress.textContent = '';
+   button.removeAttribute('aria-disabled');
+  }
  }
 
  reading.querySelector('[data-feed-action]').hidden = false;
