@@ -96,8 +96,8 @@ My Omniscope briefing had one chart for Google search clicks and another for tap
 
 Latest article
 
-### [When a missing day looks like zero](<https://mustafahafeez.com/blog/when-a-missing-day-looks-like-zero/>)
+### [When a warning moves the page](<https://mustafahafeez.com/blog/when-a-warning-moves-the-page/>)
 
-26 November 2026
+1 December 2026
 
 [Read the HTML page](<https://mustafahafeez.com/>)

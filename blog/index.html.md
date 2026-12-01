@@ -20,6 +20,12 @@ My Omniscope briefing had one chart for Google search clicks and another for tap
 
 ## More technical notes
 
+AI-assisted development 1 December 2026 2 min read
+
+### [When a warning moves the page](<https://mustafahafeez.com/blog/when-a-warning-moves-the-page/>)
+
+An Omniscope warning made the welcome page jump. Trying the fixes showed why “stop the page moving” was only the start of the requirement.
+
 Engineering notes 26 November 2026 5 min read
 
 ### [When a missing day looks like zero](<https://mustafahafeez.com/blog/when-a-missing-day-looks-like-zero/>)
