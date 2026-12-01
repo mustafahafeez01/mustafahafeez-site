@@ -1,16 +1,16 @@
 # How I’m building verification into AI\-assisted development
 
-How I use a Definition of Done to verify AI\-assisted development, choose test data that exposes mistakes and record which checks ran\.
+A passing test earns my trust when I can see which mistake it would catch\. Here’s how I choose those checks and record what actually ran\.
 
 By Mustafa Hafeez · 2026-11-15
 
-## An agent’s completion report leaves questions to answer
+## What mistake would the test catch?
 
-When an AI agent tells me a feature is finished, I want to know what it actually checked\. A passing test tells me something useful about the behaviour it exercised\. I still need to understand whether that behaviour matches what someone using the app needs\.
+Suppose an AI agent hands you a green test run and says a feature is finished\. What would you ask it to show you? I start with one question: what mistake would that test have caught?
 
-I’ve worked on software since 2007\. Building Travel Document Vault, my independent app, has given me a reason to turn that experience into explicit expectations that agents can follow\. Reporting a change as complete should mean supplying evidence for those expectations, including any checks that could not be completed\.
+I’ve worked on software since 2007\. Building Travel Document Vault, my independent app, made me write down the expectations I’d otherwise keep in my head\.
 
-I use a Definition of Done to organise this as a sequence of checks\. I start with what the change should do, choose tests and observations that could expose a mistake, then record what actually ran and what remains untested\. The relevant checks depend on the change: a calculation, a recovery journey and a privacy requirement need different evidence\.
+My Definition of Done starts with what someone using the feature should be able to do\. I then choose an input or observation that could expose a mistake, record what actually ran and leave any gaps visible\. A calculation, a recovery journey and a privacy requirement each need their own kind of evidence\.
 
 ![A handmade paper bridge with a section lifted out beside a measuring square\.](https://mustafahafeez.com/assets/images/articles/verification-ai-assisted-development-cover-v1.webp)
 
@@ -70,11 +70,11 @@ I want security questions raised while the design can still change, followed by 
 
 ## Automation makes the checks repeatable and the gaps visible
 
-For a solo developer, repeatedly holding every expectation in my head is a poor way to manage quality\. Writing those expectations down makes it possible for agents to run checks and return evidence in a form I can inspect\.
+Writing the checks down gives the agents something repeatable to run and gives me results I can review\. It also saves me from reconstructing the same checklist from memory every time\.
 
-For the fictional travel summary, a completion record could start with the following fields\. The observation must come from the run; the expected result alone cannot fill it\.
+Here’s how I’d start a completion record for the fictional travel summary\. The expected result belongs in the plan\. The observed result goes in after the run\.
 
-The aim is to reduce repetitive checking and dependence on memory\. Acceptance still involves judgement\. Device behaviour, the quality of the test inputs and the meaning of a requirement can need further investigation even when automated checks pass\.
+That record gives me somewhere to look when a green check raises a question\. I can still ask whether the input was challenging enough, whether the wording matched the calculation or whether the behaviour needs a closer look on a device\.
 
 ```
 Illustrative completion record, not an executed test

@@ -1,16 +1,14 @@
 # Before I accept an AI agent’s changes
 
-Checking what my website build would publish, and how I tested an AI agent’s release check\.
+I put an extra file in a copy of my website build to see whether the release check would catch it\. Here’s what that test proved\.
 
 By Mustafa Hafeez · 2026-11-09
 
-## A successful build left a question
+## What the browser wouldn’t show me
 
-While building this website with AI coding agents, I needed to keep drafts, build scripts and agent instructions private\. The finished pages belonged in a public repository\. The source belonged in a separate private one\.
+Imagine you’re checking a website before it goes live\. The pages look right, the links work, and you could still have a private notes file sitting beside them\. There’s no menu item for “Things I didn’t mean to publish”\.
 
-A successful build could still copy an unwanted file into the public output\. Looking at the website in a browser would tell me whether the pages looked right\. It would leave a stray notes file sitting alongside those pages unseen\.
-
-Agents helped implement the publishing checks\. Before accepting that work, I wanted to see what happened when the output contained something that had no reason to go live\.
+I built this site with help from AI coding agents\. The finished pages go into a public repository\. Drafts, build scripts and agent instructions stay in the private source repository\. Before accepting the publishing check, I wanted to see what it would do if a harmless stand\-in for a private notes file found its way into the public output\.
 
 ![Conceptual paper models of an app and websites bring work towards a human review desk and release gate\.](https://mustafahafeez.com/assets/images/articles/ai-agent-review-cover.webp)
 
@@ -55,13 +53,13 @@ Deploy artifact differs from positive allowlist
 
 ## What that result established
 
-The check rejected the extra file in that temporary copy\. That gave me evidence about the behaviour I had asked the agents to implement\.
+The checker rejected the extra file in the temporary copy\. That was the behaviour I had asked the agents to build, and now I’d seen it happen\.
 
-The short JavaScript example reaches the same kind of failure because notes\.txt appears in actual but not in approved\. Remove that extra filename and both lists match\. The code teaches the comparison\. The temporary\-directory check exercised the website’s actual checker\.
+The JavaScript example shows the same idea with an invented notes\.txt\. Take it out and the lists agree\. The temporary\-directory test went a step further by running the website’s actual checker\.
 
-If a checker accepted the unwanted file, I would look at how it collected the inventory and whether a mismatch stopped publication\. If the checker rejected it but the build kept copying it, the copy step would need fixing\. Adding the file to the approved list just to get a pass would hide the problem\.
+If the checker ever accepts an unwanted file, I’d look at how it collects the inventory and what happens after a mismatch\. If the build keeps copying the file even though the checker catches it, I’d fix the copy step\. Adding the file to the approved list would get me a green check and leave the problem exactly where I found it\.
 
-The approved list still needs maintenance\. When I deliberately add a public page or image, I update it as part of reviewing what will become public\.
+When I deliberately add a public page or image, I review the file and update the list as part of the same change\.
 
 ## The result has to follow the release
 

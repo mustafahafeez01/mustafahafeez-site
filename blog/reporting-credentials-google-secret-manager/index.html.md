@@ -1,18 +1,14 @@
 # Why I use Google Secret Manager for reporting
 
-Credential access tells you a job can connect\. It does not tell you the numbers in the report are right\.
+A daily reporting job needs permission to read its figures\. I use Google Secret Manager to control access, then check the numbers separately\.
 
 By Mustafa Hafeez · 2026-11-21
 
-## Keeping credentials in one place does not set what a job can do
+## Give the reporting job the access it needs
 
-To put together a daily briefing for Travel Document Vault and my websites, I pull figures from services that require a credential before they answer\. A job reading daily metrics has a narrow purpose, so I want its access just as narrow\.
+How much access would you give a job that only reads your daily figures? That’s what I had to decide when I put together a briefing for Travel Document Vault and my websites\. I wanted the permissions to be as narrow as the work\.
 
-I use Google Secret Manager for reporting credentials\. It gives me a managed place to store sensitive values and review who can retrieve them\. I still have to decide what each job is allowed to do once it holds a credential\.
-
-![A closed wooden cupboard with a brass lock and four blank cards behind the glass\.](https://mustafahafeez.com/assets/images/articles/reporting-credentials-google-secret-manager/locked-cupboard.webp)
-
-A locked walnut cupboard with blank cards\. Each card represents one credential, separating who can retrieve it from what a service allows it to do\.
+I use Google Secret Manager to store the reporting credentials and review who can retrieve them\. Once a job has a credential, the receiving service decides what it can do\. I check both, then ask a different question at the other end of the pipeline: can I trace the figure I’m looking at?
 
 ![A hand places a sealed envelope in a walnut lockbox\.](https://mustafahafeez.com/assets/images/articles/reporting-credentials-google-secret-manager/sealed-envelope.webp)
 
@@ -30,6 +26,10 @@ If either check fails, stop the job and record which check refused it, keeping c
 
 Because storage access and service access fail independently, I'd test both with dummy credentials in a test environment\. The reporting job should fetch its own credential while another job's request is refused\. At the service, that credential should read the expected figures and be refused a write\.
 
+![A closed wooden cupboard with a brass lock and four blank cards behind the glass\.](https://mustafahafeez.com/assets/images/articles/reporting-credentials-google-secret-manager/locked-cupboard.webp)
+
+A locked walnut cupboard with blank cards\. Each card represents one credential, separating who can retrieve it from what a service allows it to do\.
+
 ## A successful refresh still cannot prove the reported figure is right
 
 In one supervised reporting run, we checked that the refresh returned data for the expected period and verified the saved result\. That was evidence for a single run with someone present, nothing more\.
@@ -38,13 +38,13 @@ A separate Omniscope investigation showed how a clean refresh can still mislead\
 
 Before I trust a figure in a briefing, I want to know its source, which period it covers, and where to find the rows behind it\.
 
-## Takeaways
+## Pick a figure and follow it back
 
-That single supervised run and the Omniscope chart fix taught me the same lesson: checking access and checking the reported numbers are separate jobs\.
+Start with a period where you know the numbers\. Write down what you expect, check what the job saves, then find those same rows from the report\.
 
-Start with a period where you know the numbers and write down the expected result\. Check that the job reads the right period, saves the expected rows, and lets you trace them\. Then test two failures: a refused credential should record a failed run, while a service answering before the period's figures arrive should leave it pending\. Both can produce an empty report, so give them distinct outcomes\.
+Try two other runs\. A refused credential should record a failure\. A service that answers before the requested figures arrive should leave the period pending\. The report can look empty in both cases, so give the reader a way to tell them apart\.
 
-Pick one figure in your latest report and trace it to its source, reporting period, and underlying rows\. Can you get there directly from the report, or are you only trusting that the refresh ran?
+Pick one figure in your latest briefing\. Can you get from the report to the original rows and date without guessing which source it used?
 
 [See how we traced and checked both charts in Omniscope\.](<https://mustafahafeez.com/blog/ai-reporting-pipeline/>)
 

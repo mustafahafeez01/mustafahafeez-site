@@ -4,13 +4,13 @@ An instruction audit found ignored scope metadata, stale guidance and safeguards
 
 By Mustafa Hafeez · 2026-11-12
 
-## Instructions accumulate between tasks
+## The rules that followed us everywhere
 
-While working with AI coding agents on an independent project, I approved a plan to reduce the instructions loaded into our sessions\. The audit had found something more specific than long files: rules intended for particular work were loading everywhere because their scope was written in a format the loader did not recognise\.
+Ever wondered what your AI agent has already read before you type your first prompt? In one audit, we found that some rules were turning up in every session\. They were meant for particular jobs, but the loader didn’t recognise the way their scope had been written\.
 
-The files had grown through useful additions: a correction after a mistake, a procedure for the next task, a status note left for a later session\. Taken together, they mixed current obligations with history and stale facts\. I wanted a check that would stop the accumulation from happening again\.
+I’d approved a plan to cut back the instructions for an independent project\. The files had grown one sensible addition at a time: a correction, a procedure, a note for next week\. Eventually, the agent was getting a little office history alongside the rules it needed for the job\.
 
-The repair also introduced a problem\. An independent review found safeguards missing from the shortened instructions, along with wording that contradicted another rule\. Both needed correcting before the changes were committed\. That review shaped the advice below: measure what loads, but check what survives the edit\.
+Shortening the files introduced a problem of its own\. An independent review found missing safeguards and wording that conflicted with another rule\. We corrected both before committing\. I came away with two things to check whenever I trim instructions: what loads and what survives the edit\.
 
 ![An overflowing accordion folio spreads across a walnut desk while a hand selects a compact bound set of essential cards\.](https://mustafahafeez.com/assets/images/articles/ai-agent-context-cover.webp)
 
@@ -54,11 +54,11 @@ Keep the obligation available at the point where it applies\. This conceptual il
 
 ## Enforce the budget and inspect the pressure
 
-Advice to keep the files concise had not held\. We added an automated byte\-budget check that could fail before a commit, rather than relying on another reminder in the instructions\.
+Advice to keep the files short hadn’t held, so we added a byte\-budget check that could stop a commit\.
 
-The main file later returned to its cap\. That is a reason to inspect what is competing for space\. Raising a limit may be justified, but first check whether old status notes or occasional procedures are displacing current rules\.
+The main file eventually reached its limit again\. Before giving it more space, I’d see which old notes and occasional procedures are competing with the rules the agent needs every time\.
 
-We also moved session state to disk and started fresh sessions at task boundaries\. That addresses accumulated conversation separately from persistent instructions\. A useful handover needs the current decision, unfinished work and checks still required; it should not become another unbounded history file\.
+We also moved session state to disk and started new sessions at task boundaries\. This tackles a different source of buildup\. A handover needs the latest decision, the work still open and the checks left to run\. Once it starts retelling the whole conversation, it has become another file to trim\.
 
 ## Smaller context leaves other questions open
 

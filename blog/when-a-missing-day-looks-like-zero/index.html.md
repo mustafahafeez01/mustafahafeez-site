@@ -4,11 +4,11 @@ One day of website traffic was missing from my daily briefing\. Here’s how I c
 
 By Mustafa Hafeez · 2026-11-26
 
-## The warehouse and dashboard had to agree
+## One missing day, one recovered row
 
-I went back to the Cloudflare feed for the day that was missing from the briefing I use for my app and websites\. The recovery inserted one row\. I checked that the count in BigQuery matched the count displayed for that date in the dashboard\. I also checked for duplicate rows in the date range I reviewed\.
+If a chart skips Tuesday, what does it tell you about Tuesday? In the briefing for my app and websites, one missing day in the Cloudflare feed came back as a single row\. I checked that BigQuery and the dashboard agreed on the count for that date, then looked for duplicate rows in the range I’d reviewed\.
 
-That verified the recovered day for one feed\. Other discrepancies in the same date range were still open\. A successful backfill gave me a figure I could use for that day\. It also gave me a useful way to think about what a blank dashboard cell can hide\.
+That settled the recovered day for one feed\. Other discrepancies in the same period were still open\. The empty spot on the dashboard left me with a useful question: what does it tell you about the day, and what does it tell you about the collection job?
 
 ![A sage paper card lies in front of an empty slot in a walnut card holder\.](https://mustafahafeez.com/assets/images/articles/when-a-missing-day-looks-like-zero/cover-v1.webp)
 
@@ -22,11 +22,11 @@ Then I’d look for that exact key in the warehouse\. If the source returned a v
 
 After a repair, I’d reopen the report and compare the affected day again\. I’d also check for duplicate keys and compare the neighbouring dates with their earlier values\. A matching total can hide a change elsewhere in the range\.
 
-## An empty result can call for two different actions
+## Zero, pending and failed tell three different stories
 
-If the source establishes that there were zero requests for a day, I can plot zero\. A fetch can also succeed while the requested day is still absent from the report\. In that case, I’d mark the day pending and check again when the source is expected to publish it\.
+If the source establishes that there were zero requests that day, I can plot zero\. If it answers but hasn’t published the day’s figures, I’d mark the day pending and check again when the data is due\.
 
-If the fetch fails, I’d show the refresh failure and keep the last confirmed figures visible with their original reporting dates\. A new attempt can happen several days after the figures it requests\. Showing the attempt time beside the coverage date tells me when the last attempt ran and how far the data goes\.
+If the fetch fails, I’d show the failure and keep the last confirmed figures with their original dates\. A fetch today may be asking for a day much earlier in the week\. I want the dashboard to show both when we asked and which dates the answers cover\.
 
 ![Three examples for the same reporting day: zero when confirmed by the source, pending when the report has yet to arrive, and refresh failed when collection errors\.](https://mustafahafeez.com/assets/images/articles/when-a-missing-day-looks-like-zero/reporting-states.svg)
 

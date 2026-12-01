@@ -12,7 +12,7 @@ AI engineering 20 November 2026 3 min read
 
 ### [How I’m using Omniscope and AI for daily app analytics](<https://mustafahafeez.com/blog/ai-reporting-pipeline/>)
 
-My Omniscope briefing had one chart for Google search clicks and another for taps on app store links. Both read the same data, so I couldn’t compare the two measures. Here’s how we traced each chart to its source and checked the saved report.
+My Omniscope briefing gave search clicks and app-store link taps a chart each. Both charts used the same input. We traced the problem and checked the saved report.
 
 ![Five small source cards beside larger Omniscope workflow and dashboard printouts on a walnut table with coffee and greenery.](<https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-tabletop-editorial.webp>)
 
@@ -36,13 +36,13 @@ Engineering notes 21 November 2026 3 min read
 
 ### [Why I use Google Secret Manager for reporting](<https://mustafahafeez.com/blog/reporting-credentials-google-secret-manager/>)
 
-Credential access tells you a job can connect. It does not tell you the numbers in the report are right.
+A daily reporting job needs permission to read its figures. I use Google Secret Manager to control access, then check the numbers separately.
 
 AI-assisted engineering 15 November 2026 7 min read
 
 ### [How I’m building verification into AI-assisted development](<https://mustafahafeez.com/blog/verification-ai-assisted-development/>)
 
-How I use a Definition of Done to verify AI-assisted development, choose test data that exposes mistakes and record which checks ran.
+A passing test earns my trust when I can see which mistake it would catch. Here’s how I choose those checks and record what actually ran.
 
 Agent engineering 12 November 2026 5 min read
 
@@ -54,13 +54,13 @@ AI engineering 10 November 2026 4 min read
 
 ### [When an AI agent cannot run your tests](<https://mustafahafeez.com/blog/tests-inside-agent-sandbox/>)
 
-How I adapted tooling tests for a restricted environment, and why some checks still needed the real machine.
+Some tests worked on my machine and stopped at the agent’s sandbox. Splitting them by what they could observe let me keep evidence from both environments.
 
 AI engineering 9 November 2026 4 min read
 
 ### [Before I accept an AI agent’s changes](<https://mustafahafeez.com/blog/reviewing-ai-agent-work/>)
 
-Checking what my website build would publish, and how I tested an AI agent’s release check.
+I put an extra file in a copy of my website build to see whether the release check would catch it. Here’s what that test proved.
 
 [Subscribe with RSS](<https://mustafahafeez.com/blog/feed.xml>)
 

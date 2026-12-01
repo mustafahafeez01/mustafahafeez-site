@@ -1,26 +1,28 @@
 # How I’m using Omniscope and AI for daily app analytics
 
-My Omniscope briefing had one chart for Google search clicks and another for taps on app store links\. Both read the same data, so I couldn’t compare the two measures\. Here’s how we traced each chart to its source and checked the saved report\.
+My Omniscope briefing gave search clicks and app\-store link taps a chart each\. Both charts used the same input\. We traced the problem and checked the saved report\.
 
 By Mustafa Hafeez · 2026-11-20
 
 ## Two charts were reading the same data
 
-The first layout for my app analytics briefing had one chart for Google search clicks and another for taps on app\-store links\. [Report Ninja](<https://help.visokio.com/support/solutions/articles/42000114724-thinking-in-style-a-report-ninja-update>) generated the layout from a prompt\. When we checked the charts, both were reading the same combined input\. The labels described two different measures, but the lines couldn’t tell me how those measures moved\.
+My first Omniscope briefing put Google search clicks in one chart and taps on app\-store links in another\. Would you have compared the lines? I wanted to, so we checked what [Report Ninja](<https://help.visokio.com/support/solutions/articles/42000114724-thinking-in-style-a-report-ninja-update>) had put behind them\. Two labels, one combined input\.
 
-I wanted one briefing for Travel Document Vault and my websites\. Search Console tells me when someone clicks a Google result\. GA4 records website activity, including taps on links to the stores\. The counts come from different sources and reporting periods\. My question was practical: if search traffic changes, which landing pages are worth a closer look, and do I have enough coverage to compare them?
+I wanted one daily briefing for Travel Document Vault and my websites\. Search Console shows clicks from Google results\. GA4 records activity on the sites, including store\-link taps\. The two counts come from different sources and can cover different dates\. Before I judge which landing pages deserve a closer look, I need to know what each line counts and how many days it covers\.
 
 I work at Visokio, the team behind Omniscope, and develop Travel Document Vault independently\.
 
 ![Five small source cards beside larger Omniscope workflow and dashboard printouts on a walnut table with coffee and greenery\.](https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-tabletop-editorial.webp)
 
-## We traced each chart back to its source
+A concept illustration of the sources feeding my planned daily briefing\.
 
-I worked with Codex through Omniscope’s [MCP connection](<https://help.visokio.com/support/solutions/articles/42000118534-connect-ai-agents-to-omniscope-with-the-mcp-server>) to load aggregate CSV snapshots\. The agent set up editable workflow blocks to append compatible rows, set types for dates and counts, and filter the data into outputs for individual views\. I could open the workflow and inspect what each step produced\.
+## We followed the two charts back to one input
 
-We held off comparing the lines\. We gave search clicks and store\-link taps separate filtered outputs and selected the corresponding source for each chart in the report editor\. We checked each plotted series against its snapshot, including the dates it covered\.
+I worked with Codex through Omniscope’s [MCP connection](<https://help.visokio.com/support/solutions/articles/42000118534-connect-ai-agents-to-omniscope-with-the-mcp-server>) to load aggregate CSV snapshots\. It set up editable blocks to append compatible rows, set types for dates and counts, and filter the data for individual views\. I could open the workflow and inspect what each step produced\.
 
-We corrected both affected chart bindings\. We then reopened the saved report in a fresh browser tab and checked all five report tabs\. The Trends tab still showed the two distinct series\. That was the result I needed before using the briefing to compare them\.
+We gave search clicks and store\-link taps separate filtered outputs, then selected the right source for each chart\. We compared the plotted values and dates with the corresponding snapshots\.
+
+Then we reopened the saved report in a fresh browser tab and checked all five tabs\. Trends still showed two distinct series\. That was the result I needed before using the report to compare them\.
 
 ![Omniscope’s workflow canvas with data inputs, field organisation, filtering and a join leading to a dashboard and a database output\.](https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-workflow-user.jpg)
 
@@ -47,6 +49,8 @@ My next test is to ask [Insight Explorer](<https://visokio.com/omniscope-insight
 If search clicks rise and store\-link taps fall, I’d check which landing pages gained traffic\. If a page attracted relevant searches and few readers tapped through, I’d test a clearer route to the app from that page\. I’d keep any unreported store day pending\.
 
 I’d try Omniscope’s [AI Decision block](<https://help.visokio.com/support/solutions/articles/42000119202-an-introduction-to-the-ai-decision-block>) with Jev from TypeSafe AI to flag what to investigate now, review later or leave pending for more evidence\.
+
+[Open the full\-size demo screenshot\.](<https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-explain-query.png>)
 
 ![Omniscope Insight Explorer Explain query dialog showing source\-to\-result lineage, details of a join and the table of rows returned by the selected step\.](https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-explain-query.png)
 

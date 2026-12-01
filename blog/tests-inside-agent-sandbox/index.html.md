@@ -1,16 +1,14 @@
 # When an AI agent cannot run your tests
 
-How I adapted tooling tests for a restricted environment, and why some checks still needed the real machine\.
+Some tests worked on my machine and stopped at the agent’s sandbox\. Splitting them by what they could observe let me keep evidence from both environments\.
 
 By Mustafa Hafeez · 2026-11-10
 
-## The agent could edit the code, but the tests were blocked
+## The checks that couldn’t leave the machine
 
-Some tests in my app’s developer tooling worked on the real machine and failed to run inside the coding agent’s sandbox\. They needed access to process lists and local sockets that the restricted environment could not provide\.
+On my machine, the tests ran\. Inside the coding agent’s sandbox, they couldn’t get the process lists and local sockets they needed\. If you’ve ever had a test that works in one place and stops at the door in another, you’ll know why I wanted to separate the two environments\.
 
-I wanted the agent to check useful parts of its work before handing a change back\. Sending every verification run outside the sandbox would leave another person or agent to do it\.
-
-I chose to adapt the tests that could run inside, while keeping checks of real\-machine behaviour in a separate host run\. During review, we found that some replacements had lost behaviour the original tests checked\.
+I still wanted the agent to check useful parts of its work before handing it back\. I kept real machine interactions in a separate host run and adapted the decision tests for the sandbox\. The awkward part came in review, when we found that a couple of replacements could pass without seeing behaviour the originals had checked\.
 
 ![A paper model testing station inside a transparent enclosure and a physical computer feed results towards a shared review notebook\.](https://mustafahafeez.com/assets/images/articles/agent-test-environments-cover.webp)
 
@@ -49,11 +47,11 @@ There is another question to settle when reviewing code like this\. What happens
 
 ## Review found what the replacements could no longer see
 
-One replacement test asserted information it had constructed itself\. Another could only see processes it had already been told about, so a stray process could escape its view\.
+One replacement test checked information it had supplied itself\. Another could see only processes it already knew about\. A stray process could slip past it, which was precisely the sort of thing I wanted a check to notice\.
 
-Those findings changed the repair\. The original operating\-system checks were preserved in a separately named host\-only set\. Fixture\-based tests covered the decisions inside the sandbox\.
+That changed the split\. We kept the original operating\-system checks in a host\-only set and used fixtures to test decisions inside the sandbox\.
 
-The comparison that helped was to ask what each old test observed and what its replacement could observe\. A similar assertion or a passing test count would have missed that difference\.
+For each replacement, we compared what the old test could observe with what the new one could see\. Matching assertions or test counts would have left that gap hidden\.
 
 ![Use sandbox fixtures to test decisions from known inputs\. Keep host integration checks for real system interactions\. Review both results\.](https://mustafahafeez.com/assets/images/articles/agent-test-environments-flow-v2.svg)
 

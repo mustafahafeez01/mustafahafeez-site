@@ -16,12 +16,12 @@ Mustafa joined Visokio in 2007 and is now a senior software engineer working on 
 ## Published articles
 - [When a warning moves the page](https://mustafahafeez.com/blog/when-a-warning-moves-the-page/index.html.md): An Omniscope warning made the welcome page jump. Trying the fixes showed why “stop the page moving” was only the start of the requirement.
 - [When a missing day looks like zero](https://mustafahafeez.com/blog/when-a-missing-day-looks-like-zero/index.html.md): One day of website traffic was missing from my daily briefing. Here’s how I checked the recovery and how to tell a reported zero from a gap in your own data.
-- [Why I use Google Secret Manager for reporting](https://mustafahafeez.com/blog/reporting-credentials-google-secret-manager/index.html.md): Credential access tells you a job can connect. It does not tell you the numbers in the report are right.
-- [How I’m using Omniscope and AI for daily app analytics](https://mustafahafeez.com/blog/ai-reporting-pipeline/index.html.md): My Omniscope briefing had one chart for Google search clicks and another for taps on app store links. Both read the same data, so I couldn’t compare the two measures. Here’s how we traced each chart to its source and checked the saved report.
-- [How I’m building verification into AI-assisted development](https://mustafahafeez.com/blog/verification-ai-assisted-development/index.html.md): How I use a Definition of Done to verify AI-assisted development, choose test data that exposes mistakes and record which checks ran.
+- [Why I use Google Secret Manager for reporting](https://mustafahafeez.com/blog/reporting-credentials-google-secret-manager/index.html.md): A daily reporting job needs permission to read its figures. I use Google Secret Manager to control access, then check the numbers separately.
+- [How I’m using Omniscope and AI for daily app analytics](https://mustafahafeez.com/blog/ai-reporting-pipeline/index.html.md): My Omniscope briefing gave search clicks and app-store link taps a chart each. Both charts used the same input. We traced the problem and checked the saved report.
+- [How I’m building verification into AI-assisted development](https://mustafahafeez.com/blog/verification-ai-assisted-development/index.html.md): A passing test earns my trust when I can see which mistake it would catch. Here’s how I choose those checks and record what actually ran.
 - [Your AI agent’s instructions grew while you weren’t looking](https://mustafahafeez.com/blog/ai-agent-context-instructions/index.html.md): An instruction audit found ignored scope metadata, stale guidance and safeguards lost during trimming. Five checks for reviewing what your agent reads.
-- [When an AI agent cannot run your tests](https://mustafahafeez.com/blog/tests-inside-agent-sandbox/index.html.md): How I adapted tooling tests for a restricted environment, and why some checks still needed the real machine.
-- [Before I accept an AI agent’s changes](https://mustafahafeez.com/blog/reviewing-ai-agent-work/index.html.md): Checking what my website build would publish, and how I tested an AI agent’s release check.
+- [When an AI agent cannot run your tests](https://mustafahafeez.com/blog/tests-inside-agent-sandbox/index.html.md): Some tests worked on my machine and stopped at the agent’s sandbox. Splitting them by what they could observe let me keep evidence from both environments.
+- [Before I accept an AI agent’s changes](https://mustafahafeez.com/blog/reviewing-ai-agent-work/index.html.md): I put an extra file in a copy of my website build to see whether the release check would catch it. Here’s what that test proved.
 
 # When a warning moves the page
 
@@ -66,11 +66,11 @@ One day of website traffic was missing from my daily briefing\. Here’s how I c
 
 By Mustafa Hafeez · 2026-11-26
 
-## The warehouse and dashboard had to agree
+## One missing day, one recovered row
 
-I went back to the Cloudflare feed for the day that was missing from the briefing I use for my app and websites\. The recovery inserted one row\. I checked that the count in BigQuery matched the count displayed for that date in the dashboard\. I also checked for duplicate rows in the date range I reviewed\.
+If a chart skips Tuesday, what does it tell you about Tuesday? In the briefing for my app and websites, one missing day in the Cloudflare feed came back as a single row\. I checked that BigQuery and the dashboard agreed on the count for that date, then looked for duplicate rows in the range I’d reviewed\.
 
-That verified the recovered day for one feed\. Other discrepancies in the same date range were still open\. A successful backfill gave me a figure I could use for that day\. It also gave me a useful way to think about what a blank dashboard cell can hide\.
+That settled the recovered day for one feed\. Other discrepancies in the same period were still open\. The empty spot on the dashboard left me with a useful question: what does it tell you about the day, and what does it tell you about the collection job?
 
 ![A sage paper card lies in front of an empty slot in a walnut card holder\.](https://mustafahafeez.com/assets/images/articles/when-a-missing-day-looks-like-zero/cover-v1.webp)
 
@@ -84,11 +84,11 @@ Then I’d look for that exact key in the warehouse\. If the source returned a v
 
 After a repair, I’d reopen the report and compare the affected day again\. I’d also check for duplicate keys and compare the neighbouring dates with their earlier values\. A matching total can hide a change elsewhere in the range\.
 
-## An empty result can call for two different actions
+## Zero, pending and failed tell three different stories
 
-If the source establishes that there were zero requests for a day, I can plot zero\. A fetch can also succeed while the requested day is still absent from the report\. In that case, I’d mark the day pending and check again when the source is expected to publish it\.
+If the source establishes that there were zero requests that day, I can plot zero\. If it answers but hasn’t published the day’s figures, I’d mark the day pending and check again when the data is due\.
 
-If the fetch fails, I’d show the refresh failure and keep the last confirmed figures visible with their original reporting dates\. A new attempt can happen several days after the figures it requests\. Showing the attempt time beside the coverage date tells me when the last attempt ran and how far the data goes\.
+If the fetch fails, I’d show the failure and keep the last confirmed figures with their original dates\. A fetch today may be asking for a day much earlier in the week\. I want the dashboard to show both when we asked and which dates the answers cover\.
 
 ![Three examples for the same reporting day: zero when confirmed by the source, pending when the report has yet to arrive, and refresh failed when collection errors\.](https://mustafahafeez.com/assets/images/articles/when-a-missing-day-looks-like-zero/reporting-states.svg)
 
@@ -163,19 +163,15 @@ These are my personal views and experiences\. They do not represent the views of
 
 # Why I use Google Secret Manager for reporting
 
-Credential access tells you a job can connect\. It does not tell you the numbers in the report are right\.
+A daily reporting job needs permission to read its figures\. I use Google Secret Manager to control access, then check the numbers separately\.
 
 By Mustafa Hafeez · 2026-11-21
 
-## Keeping credentials in one place does not set what a job can do
+## Give the reporting job the access it needs
 
-To put together a daily briefing for Travel Document Vault and my websites, I pull figures from services that require a credential before they answer\. A job reading daily metrics has a narrow purpose, so I want its access just as narrow\.
+How much access would you give a job that only reads your daily figures? That’s what I had to decide when I put together a briefing for Travel Document Vault and my websites\. I wanted the permissions to be as narrow as the work\.
 
-I use Google Secret Manager for reporting credentials\. It gives me a managed place to store sensitive values and review who can retrieve them\. I still have to decide what each job is allowed to do once it holds a credential\.
-
-![A closed wooden cupboard with a brass lock and four blank cards behind the glass\.](https://mustafahafeez.com/assets/images/articles/reporting-credentials-google-secret-manager/locked-cupboard.webp)
-
-A locked walnut cupboard with blank cards\. Each card represents one credential, separating who can retrieve it from what a service allows it to do\.
+I use Google Secret Manager to store the reporting credentials and review who can retrieve them\. Once a job has a credential, the receiving service decides what it can do\. I check both, then ask a different question at the other end of the pipeline: can I trace the figure I’m looking at?
 
 ![A hand places a sealed envelope in a walnut lockbox\.](https://mustafahafeez.com/assets/images/articles/reporting-credentials-google-secret-manager/sealed-envelope.webp)
 
@@ -193,6 +189,10 @@ If either check fails, stop the job and record which check refused it, keeping c
 
 Because storage access and service access fail independently, I'd test both with dummy credentials in a test environment\. The reporting job should fetch its own credential while another job's request is refused\. At the service, that credential should read the expected figures and be refused a write\.
 
+![A closed wooden cupboard with a brass lock and four blank cards behind the glass\.](https://mustafahafeez.com/assets/images/articles/reporting-credentials-google-secret-manager/locked-cupboard.webp)
+
+A locked walnut cupboard with blank cards\. Each card represents one credential, separating who can retrieve it from what a service allows it to do\.
+
 ## A successful refresh still cannot prove the reported figure is right
 
 In one supervised reporting run, we checked that the refresh returned data for the expected period and verified the saved result\. That was evidence for a single run with someone present, nothing more\.
@@ -201,13 +201,13 @@ A separate Omniscope investigation showed how a clean refresh can still mislead\
 
 Before I trust a figure in a briefing, I want to know its source, which period it covers, and where to find the rows behind it\.
 
-## Takeaways
+## Pick a figure and follow it back
 
-That single supervised run and the Omniscope chart fix taught me the same lesson: checking access and checking the reported numbers are separate jobs\.
+Start with a period where you know the numbers\. Write down what you expect, check what the job saves, then find those same rows from the report\.
 
-Start with a period where you know the numbers and write down the expected result\. Check that the job reads the right period, saves the expected rows, and lets you trace them\. Then test two failures: a refused credential should record a failed run, while a service answering before the period's figures arrive should leave it pending\. Both can produce an empty report, so give them distinct outcomes\.
+Try two other runs\. A refused credential should record a failure\. A service that answers before the requested figures arrive should leave the period pending\. The report can look empty in both cases, so give the reader a way to tell them apart\.
 
-Pick one figure in your latest report and trace it to its source, reporting period, and underlying rows\. Can you get there directly from the report, or are you only trusting that the refresh ran?
+Pick one figure in your latest briefing\. Can you get from the report to the original rows and date without guessing which source it used?
 
 [See how we traced and checked both charts in Omniscope\.](<https://mustafahafeez.com/blog/ai-reporting-pipeline/>)
 
@@ -224,27 +224,29 @@ These are my personal views and experiences\. They do not represent the views of
 
 # How I’m using Omniscope and AI for daily app analytics
 
-My Omniscope briefing had one chart for Google search clicks and another for taps on app store links\. Both read the same data, so I couldn’t compare the two measures\. Here’s how we traced each chart to its source and checked the saved report\.
+My Omniscope briefing gave search clicks and app\-store link taps a chart each\. Both charts used the same input\. We traced the problem and checked the saved report\.
 
 By Mustafa Hafeez · 2026-11-20
 
 ## Two charts were reading the same data
 
-The first layout for my app analytics briefing had one chart for Google search clicks and another for taps on app\-store links\. [Report Ninja](<https://help.visokio.com/support/solutions/articles/42000114724-thinking-in-style-a-report-ninja-update>) generated the layout from a prompt\. When we checked the charts, both were reading the same combined input\. The labels described two different measures, but the lines couldn’t tell me how those measures moved\.
+My first Omniscope briefing put Google search clicks in one chart and taps on app\-store links in another\. Would you have compared the lines? I wanted to, so we checked what [Report Ninja](<https://help.visokio.com/support/solutions/articles/42000114724-thinking-in-style-a-report-ninja-update>) had put behind them\. Two labels, one combined input\.
 
-I wanted one briefing for Travel Document Vault and my websites\. Search Console tells me when someone clicks a Google result\. GA4 records website activity, including taps on links to the stores\. The counts come from different sources and reporting periods\. My question was practical: if search traffic changes, which landing pages are worth a closer look, and do I have enough coverage to compare them?
+I wanted one daily briefing for Travel Document Vault and my websites\. Search Console shows clicks from Google results\. GA4 records activity on the sites, including store\-link taps\. The two counts come from different sources and can cover different dates\. Before I judge which landing pages deserve a closer look, I need to know what each line counts and how many days it covers\.
 
 I work at Visokio, the team behind Omniscope, and develop Travel Document Vault independently\.
 
 ![Five small source cards beside larger Omniscope workflow and dashboard printouts on a walnut table with coffee and greenery\.](https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-tabletop-editorial.webp)
 
-## We traced each chart back to its source
+A concept illustration of the sources feeding my planned daily briefing\.
 
-I worked with Codex through Omniscope’s [MCP connection](<https://help.visokio.com/support/solutions/articles/42000118534-connect-ai-agents-to-omniscope-with-the-mcp-server>) to load aggregate CSV snapshots\. The agent set up editable workflow blocks to append compatible rows, set types for dates and counts, and filter the data into outputs for individual views\. I could open the workflow and inspect what each step produced\.
+## We followed the two charts back to one input
 
-We held off comparing the lines\. We gave search clicks and store\-link taps separate filtered outputs and selected the corresponding source for each chart in the report editor\. We checked each plotted series against its snapshot, including the dates it covered\.
+I worked with Codex through Omniscope’s [MCP connection](<https://help.visokio.com/support/solutions/articles/42000118534-connect-ai-agents-to-omniscope-with-the-mcp-server>) to load aggregate CSV snapshots\. It set up editable blocks to append compatible rows, set types for dates and counts, and filter the data for individual views\. I could open the workflow and inspect what each step produced\.
 
-We corrected both affected chart bindings\. We then reopened the saved report in a fresh browser tab and checked all five report tabs\. The Trends tab still showed the two distinct series\. That was the result I needed before using the briefing to compare them\.
+We gave search clicks and store\-link taps separate filtered outputs, then selected the right source for each chart\. We compared the plotted values and dates with the corresponding snapshots\.
+
+Then we reopened the saved report in a fresh browser tab and checked all five tabs\. Trends still showed two distinct series\. That was the result I needed before using the report to compare them\.
 
 ![Omniscope’s workflow canvas with data inputs, field organisation, filtering and a join leading to a dashboard and a database output\.](https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-workflow-user.jpg)
 
@@ -271,6 +273,8 @@ My next test is to ask [Insight Explorer](<https://visokio.com/omniscope-insight
 If search clicks rise and store\-link taps fall, I’d check which landing pages gained traffic\. If a page attracted relevant searches and few readers tapped through, I’d test a clearer route to the app from that page\. I’d keep any unreported store day pending\.
 
 I’d try Omniscope’s [AI Decision block](<https://help.visokio.com/support/solutions/articles/42000119202-an-introduction-to-the-ai-decision-block>) with Jev from TypeSafe AI to flag what to investigate now, review later or leave pending for more evidence\.
+
+[Open the full\-size demo screenshot\.](<https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-explain-query.png>)
 
 ![Omniscope Insight Explorer Explain query dialog showing source\-to\-result lineage, details of a join and the table of rows returned by the selected step\.](https://mustafahafeez.com/assets/images/articles/ai-reporting-pipeline/omniscope-explain-query.png)
 
@@ -305,17 +309,17 @@ These are my personal views and experiences\. They do not represent the views of
 
 # How I’m building verification into AI\-assisted development
 
-How I use a Definition of Done to verify AI\-assisted development, choose test data that exposes mistakes and record which checks ran\.
+A passing test earns my trust when I can see which mistake it would catch\. Here’s how I choose those checks and record what actually ran\.
 
 By Mustafa Hafeez · 2026-11-15
 
-## An agent’s completion report leaves questions to answer
+## What mistake would the test catch?
 
-When an AI agent tells me a feature is finished, I want to know what it actually checked\. A passing test tells me something useful about the behaviour it exercised\. I still need to understand whether that behaviour matches what someone using the app needs\.
+Suppose an AI agent hands you a green test run and says a feature is finished\. What would you ask it to show you? I start with one question: what mistake would that test have caught?
 
-I’ve worked on software since 2007\. Building Travel Document Vault, my independent app, has given me a reason to turn that experience into explicit expectations that agents can follow\. Reporting a change as complete should mean supplying evidence for those expectations, including any checks that could not be completed\.
+I’ve worked on software since 2007\. Building Travel Document Vault, my independent app, made me write down the expectations I’d otherwise keep in my head\.
 
-I use a Definition of Done to organise this as a sequence of checks\. I start with what the change should do, choose tests and observations that could expose a mistake, then record what actually ran and what remains untested\. The relevant checks depend on the change: a calculation, a recovery journey and a privacy requirement need different evidence\.
+My Definition of Done starts with what someone using the feature should be able to do\. I then choose an input or observation that could expose a mistake, record what actually ran and leave any gaps visible\. A calculation, a recovery journey and a privacy requirement each need their own kind of evidence\.
 
 ![A handmade paper bridge with a section lifted out beside a measuring square\.](https://mustafahafeez.com/assets/images/articles/verification-ai-assisted-development-cover-v1.webp)
 
@@ -375,11 +379,11 @@ I want security questions raised while the design can still change, followed by 
 
 ## Automation makes the checks repeatable and the gaps visible
 
-For a solo developer, repeatedly holding every expectation in my head is a poor way to manage quality\. Writing those expectations down makes it possible for agents to run checks and return evidence in a form I can inspect\.
+Writing the checks down gives the agents something repeatable to run and gives me results I can review\. It also saves me from reconstructing the same checklist from memory every time\.
 
-For the fictional travel summary, a completion record could start with the following fields\. The observation must come from the run; the expected result alone cannot fill it\.
+Here’s how I’d start a completion record for the fictional travel summary\. The expected result belongs in the plan\. The observed result goes in after the run\.
 
-The aim is to reduce repetitive checking and dependence on memory\. Acceptance still involves judgement\. Device behaviour, the quality of the test inputs and the meaning of a requirement can need further investigation even when automated checks pass\.
+That record gives me somewhere to look when a green check raises a question\. I can still ask whether the input was challenging enough, whether the wording matched the calculation or whether the behaviour needs a closer look on a device\.
 
 ```
 Illustrative completion record, not an executed test
@@ -431,13 +435,13 @@ An instruction audit found ignored scope metadata, stale guidance and safeguards
 
 By Mustafa Hafeez · 2026-11-12
 
-## Instructions accumulate between tasks
+## The rules that followed us everywhere
 
-While working with AI coding agents on an independent project, I approved a plan to reduce the instructions loaded into our sessions\. The audit had found something more specific than long files: rules intended for particular work were loading everywhere because their scope was written in a format the loader did not recognise\.
+Ever wondered what your AI agent has already read before you type your first prompt? In one audit, we found that some rules were turning up in every session\. They were meant for particular jobs, but the loader didn’t recognise the way their scope had been written\.
 
-The files had grown through useful additions: a correction after a mistake, a procedure for the next task, a status note left for a later session\. Taken together, they mixed current obligations with history and stale facts\. I wanted a check that would stop the accumulation from happening again\.
+I’d approved a plan to cut back the instructions for an independent project\. The files had grown one sensible addition at a time: a correction, a procedure, a note for next week\. Eventually, the agent was getting a little office history alongside the rules it needed for the job\.
 
-The repair also introduced a problem\. An independent review found safeguards missing from the shortened instructions, along with wording that contradicted another rule\. Both needed correcting before the changes were committed\. That review shaped the advice below: measure what loads, but check what survives the edit\.
+Shortening the files introduced a problem of its own\. An independent review found missing safeguards and wording that conflicted with another rule\. We corrected both before committing\. I came away with two things to check whenever I trim instructions: what loads and what survives the edit\.
 
 ![An overflowing accordion folio spreads across a walnut desk while a hand selects a compact bound set of essential cards\.](https://mustafahafeez.com/assets/images/articles/ai-agent-context-cover.webp)
 
@@ -481,11 +485,11 @@ Keep the obligation available at the point where it applies\. This conceptual il
 
 ## Enforce the budget and inspect the pressure
 
-Advice to keep the files concise had not held\. We added an automated byte\-budget check that could fail before a commit, rather than relying on another reminder in the instructions\.
+Advice to keep the files short hadn’t held, so we added a byte\-budget check that could stop a commit\.
 
-The main file later returned to its cap\. That is a reason to inspect what is competing for space\. Raising a limit may be justified, but first check whether old status notes or occasional procedures are displacing current rules\.
+The main file eventually reached its limit again\. Before giving it more space, I’d see which old notes and occasional procedures are competing with the rules the agent needs every time\.
 
-We also moved session state to disk and started fresh sessions at task boundaries\. That addresses accumulated conversation separately from persistent instructions\. A useful handover needs the current decision, unfinished work and checks still required; it should not become another unbounded history file\.
+We also moved session state to disk and started new sessions at task boundaries\. This tackles a different source of buildup\. A handover needs the latest decision, the work still open and the checks left to run\. Once it starts retelling the whole conversation, it has become another file to trim\.
 
 ## Smaller context leaves other questions open
 
@@ -510,17 +514,15 @@ These are my personal views and experiences\. They do not represent the views of
 
 # When an AI agent cannot run your tests
 
-How I adapted tooling tests for a restricted environment, and why some checks still needed the real machine\.
+Some tests worked on my machine and stopped at the agent’s sandbox\. Splitting them by what they could observe let me keep evidence from both environments\.
 
 By Mustafa Hafeez · 2026-11-10
 
-## The agent could edit the code, but the tests were blocked
+## The checks that couldn’t leave the machine
 
-Some tests in my app’s developer tooling worked on the real machine and failed to run inside the coding agent’s sandbox\. They needed access to process lists and local sockets that the restricted environment could not provide\.
+On my machine, the tests ran\. Inside the coding agent’s sandbox, they couldn’t get the process lists and local sockets they needed\. If you’ve ever had a test that works in one place and stops at the door in another, you’ll know why I wanted to separate the two environments\.
 
-I wanted the agent to check useful parts of its work before handing a change back\. Sending every verification run outside the sandbox would leave another person or agent to do it\.
-
-I chose to adapt the tests that could run inside, while keeping checks of real\-machine behaviour in a separate host run\. During review, we found that some replacements had lost behaviour the original tests checked\.
+I still wanted the agent to check useful parts of its work before handing it back\. I kept real machine interactions in a separate host run and adapted the decision tests for the sandbox\. The awkward part came in review, when we found that a couple of replacements could pass without seeing behaviour the originals had checked\.
 
 ![A paper model testing station inside a transparent enclosure and a physical computer feed results towards a shared review notebook\.](https://mustafahafeez.com/assets/images/articles/agent-test-environments-cover.webp)
 
@@ -559,11 +561,11 @@ There is another question to settle when reviewing code like this\. What happens
 
 ## Review found what the replacements could no longer see
 
-One replacement test asserted information it had constructed itself\. Another could only see processes it had already been told about, so a stray process could escape its view\.
+One replacement test checked information it had supplied itself\. Another could see only processes it already knew about\. A stray process could slip past it, which was precisely the sort of thing I wanted a check to notice\.
 
-Those findings changed the repair\. The original operating\-system checks were preserved in a separately named host\-only set\. Fixture\-based tests covered the decisions inside the sandbox\.
+That changed the split\. We kept the original operating\-system checks in a host\-only set and used fixtures to test decisions inside the sandbox\.
 
-The comparison that helped was to ask what each old test observed and what its replacement could observe\. A similar assertion or a passing test count would have missed that difference\.
+For each replacement, we compared what the old test could observe with what the new one could see\. Matching assertions or test counts would have left that gap hidden\.
 
 ![Use sandbox fixtures to test decisions from known inputs\. Keep host integration checks for real system interactions\. Review both results\.](https://mustafahafeez.com/assets/images/articles/agent-test-environments-flow-v2.svg)
 
@@ -606,17 +608,15 @@ These are my personal views and experiences\. They do not represent the views of
 
 # Before I accept an AI agent’s changes
 
-Checking what my website build would publish, and how I tested an AI agent’s release check\.
+I put an extra file in a copy of my website build to see whether the release check would catch it\. Here’s what that test proved\.
 
 By Mustafa Hafeez · 2026-11-09
 
-## A successful build left a question
+## What the browser wouldn’t show me
 
-While building this website with AI coding agents, I needed to keep drafts, build scripts and agent instructions private\. The finished pages belonged in a public repository\. The source belonged in a separate private one\.
+Imagine you’re checking a website before it goes live\. The pages look right, the links work, and you could still have a private notes file sitting beside them\. There’s no menu item for “Things I didn’t mean to publish”\.
 
-A successful build could still copy an unwanted file into the public output\. Looking at the website in a browser would tell me whether the pages looked right\. It would leave a stray notes file sitting alongside those pages unseen\.
-
-Agents helped implement the publishing checks\. Before accepting that work, I wanted to see what happened when the output contained something that had no reason to go live\.
+I built this site with help from AI coding agents\. The finished pages go into a public repository\. Drafts, build scripts and agent instructions stay in the private source repository\. Before accepting the publishing check, I wanted to see what it would do if a harmless stand\-in for a private notes file found its way into the public output\.
 
 ![Conceptual paper models of an app and websites bring work towards a human review desk and release gate\.](https://mustafahafeez.com/assets/images/articles/ai-agent-review-cover.webp)
 
@@ -661,13 +661,13 @@ Deploy artifact differs from positive allowlist
 
 ## What that result established
 
-The check rejected the extra file in that temporary copy\. That gave me evidence about the behaviour I had asked the agents to implement\.
+The checker rejected the extra file in the temporary copy\. That was the behaviour I had asked the agents to build, and now I’d seen it happen\.
 
-The short JavaScript example reaches the same kind of failure because notes\.txt appears in actual but not in approved\. Remove that extra filename and both lists match\. The code teaches the comparison\. The temporary\-directory check exercised the website’s actual checker\.
+The JavaScript example shows the same idea with an invented notes\.txt\. Take it out and the lists agree\. The temporary\-directory test went a step further by running the website’s actual checker\.
 
-If a checker accepted the unwanted file, I would look at how it collected the inventory and whether a mismatch stopped publication\. If the checker rejected it but the build kept copying it, the copy step would need fixing\. Adding the file to the approved list just to get a pass would hide the problem\.
+If the checker ever accepts an unwanted file, I’d look at how it collects the inventory and what happens after a mismatch\. If the build keeps copying the file even though the checker catches it, I’d fix the copy step\. Adding the file to the approved list would get me a green check and leave the problem exactly where I found it\.
 
-The approved list still needs maintenance\. When I deliberately add a public page or image, I update it as part of reviewing what will become public\.
+When I deliberately add a public page or image, I review the file and update the list as part of the same change\.
 
 ## The result has to follow the release
 
