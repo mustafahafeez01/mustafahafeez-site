@@ -74,9 +74,9 @@ An imagined chat over coffee
 
 - **Mustafa:** So, what have you two been working on?
 
-- Steve is typing… **Steve:** Hey, Mustafa. My latest notes are just below.
+- **Steve:** Hey, Mustafa. My latest notes are just below.
 
-- **Antonio:** Mine too. Thanks for spreading the wisdom, Mustafa. Or at least the links.
+- **Antonio:** Thanks for sharing our work, Mustafa. I brought a few notes to go with the coffee.
 
 ### [Steve Spencer · Made this week↗ ](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site>)
 

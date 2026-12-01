@@ -428,10 +428,11 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
  const chat = document.querySelector('[data-chat-entrance]');
  if (!chat || typeof IntersectionObserver !== 'function' ||
      !matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches) return;
+ const threshold = .12;
  const observer = new IntersectionObserver(entries => {
-  if (!entries.some(entry => entry.intersectionRatio >= .35)) return;
+  if (!entries.some(entry => entry.intersectionRatio >= threshold)) return;
   observer.disconnect();
   chat.classList.add('chat-in-view');
- }, {threshold: .35});
+ }, {threshold});
  observer.observe(chat);
 })();
