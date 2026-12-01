@@ -74,7 +74,7 @@ An imagined chat over coffee
 
 - **Mustafa:** So, what have you two been working on?
 
-- **Steve:** Hey, Mustafa. My latest notes are just below.
+- **Steve:** Hey, Mustafa. I’ve put my latest notes here.
 
 - **Antonio:** Thanks for sharing our work, Mustafa. I brought a few notes to go with the coffee.
 

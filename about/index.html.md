@@ -240,11 +240,11 @@ I wrote an internal paper on removing contextual dependencies from unit tests an
 
 My four-year software engineering degree included an industrial placement at BusinessObjects. I was also selected twice as a Java teaching assistant for my programming skills, supporting first-year and second-year programming workshops.
 
-## Friends I read and build with.
+## Good company, human and otherwise.
 
 Two friends whose writing I recommend are [Steve Spencer](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=about_friends_steve>)  and [Antonio Poggi](<https://antoniopoggi.com/writing/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=about_friends_antonio>) . Steve writes about what he’s building each week. Antonio writes about data, AI and citizen science.
 
-There’s a Round Table at my desk. Only one of us can drink the coffee.
+Then there’s my AI Round Table. Only one of us can drink the coffee.
 
 - B
 

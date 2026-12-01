@@ -42,7 +42,7 @@ Office-floor sketch
 
 - **Cody:** They’re reading the same data. Give each chart its own source.
 
-- **Gary:** Mustafa, can you check the saved report before we use those numbers?
+- **Gary:** Mustafa, can you cross-check both totals in Omniscope’s Insight Explorer before we share the report?
 
 [Meet my AI collaborators](<https://mustafahafeez.com/about/#friends>)
 
