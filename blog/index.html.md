@@ -2,7 +2,7 @@ Writing / Mustafa Hafeez
 
 # What I’m learning *by building.*
 
-I’m Mustafa, a software engineer and independent app developer. These are notes on software engineering, grounded in the tools I used, the choices I made and the checks behind them.
+I write about reporting, automation and building software with AI. There’s an odd satisfaction in finding out why something broke.
 
 [Technical notes](<https://mustafahafeez.com/blog/#notes>) [More technical notes](<https://mustafahafeez.com/blog/#earlier-notes>) [Further reading](<https://mustafahafeez.com/blog/#recommended>)
 
@@ -64,11 +64,19 @@ About the author
 
 ## Mustafa Hafeez.
 
-My work spans software development, automation and infrastructure, alongside [Travel Document Vault](<https://mustafahafeez.com/about/#travel-document-vault>) , my independent app. Here I share practical lessons from building software and making engineering decisions. [More about me and my work](<https://mustafahafeez.com/about/>) .
+My work spans software development, automation and infrastructure. I also build [Travel Document Vault](<https://mustafahafeez.com/about/#travel-document-vault>) , my independent app. [More about me and my work](<https://mustafahafeez.com/about/>) .
 
 ## Further reading
 
 My friends keep my reading list busy.
+
+An imagined chat over coffee
+
+- **Mustafa:** So, what have you two been working on?
+
+- Steve is typing… **Steve:** Hey, Mustafa. My latest notes are just below.
+
+- **Antonio:** Mine too. Thanks for spreading the wisdom, Mustafa. Or at least the links.
 
 ### [Steve Spencer · Made this week↗ ](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site>)
 
@@ -102,7 +110,7 @@ A measured coding-agent session exposed the gap between subscription pricing and
 
 Come il lavoro sui dati ambientali di Taranto è diventato un supporto continuativo alle attività civiche e istituzionali di PeaceLink.
 
-Latest posts refresh when you reach this section.
+Posts refresh when you reach this section.
 
 More from the team on the [Visokio blog](<https://visokio.com/blog/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog>)  and [LinkedIn](<https://www.linkedin.com/company/visokio/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_linkedin>) .
 

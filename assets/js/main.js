@@ -360,6 +360,7 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
    const url = new URL(card.dataset.colleagueFeed);
    const response = await fetch(url, {
     credentials: 'omit',
+    cache: announce ? 'no-cache' : 'default',
     referrerPolicy: 'no-referrer',
     redirect: 'error',
     signal: controller.signal
@@ -420,4 +421,17 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
  reading.querySelector('[data-feed-action]').hidden = false;
  button.addEventListener('click', () => void refresh(true));
  observer?.observe(reading);
+})();
+
+// Each example chat plays once when it comes into view.
+(() => {
+ const chat = document.querySelector('[data-chat-entrance]');
+ if (!chat || typeof IntersectionObserver !== 'function' ||
+     !matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches) return;
+ const observer = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.intersectionRatio >= .35)) return;
+  observer.disconnect();
+  chat.classList.add('chat-in-view');
+ }, {threshold: .35});
+ observer.observe(chat);
 })();

@@ -1,8 +1,8 @@
 # Hello, I am Mustafa.
 
-I joined Visokio in 2007 and now work on Omniscope, a data analytics platform, as a senior software engineer. Travel Document Vault is my independent offline app for passports, visas and IDs. I also help teams make reporting repeatable, connect tools and assess practical AI ideas.
+I help teams that are still doing too much work by hand. I joined Visokio in 2007 and now work on Omniscope, a data analytics platform, as a senior software engineer. My work spans reporting, automation and DevOps. I also build Travel Document Vault, my independent offline app for passports, visas and IDs.
 
-[Explore my work](<https://mustafahafeez.com/#selected-work>) [How I can help](<https://mustafahafeez.com/#services>) [Connect on LinkedIn ](<https://www.linkedin.com/in/mustafahafeez-dev>)
+[Get help with automation](<https://mustafahafeez.com/#services>) [Explore my work](<https://mustafahafeez.com/#selected-work>) [Connect on LinkedIn ](<https://www.linkedin.com/in/mustafahafeez-dev>)
 
 ![Mustafa Hafeez](<https://mustafahafeez.com/assets/images/mustafa-hafeez-800.webp>)
 
@@ -10,7 +10,7 @@ Mustafa Hafeez Senior software engineer at Visokio
 
 Selected work
 
-## Engineering and independent products.
+## What I build.
 
 ### Visokio Omniscope
 
@@ -28,25 +28,39 @@ Services
 
 ## Bring me your data problem.
 
-I bring nearly two decades of hands-on software engineering experience in reporting, automation and practical problem-solving. If a report takes too long, your tools don’t connect or a task keeps needing manual attention, let’s work out how I can help.
+If you’re still doing the same work by hand every Monday, let’s talk. I can help simplify reporting, connect the tools you already use and automate repetitive tasks, so you have more time for the work that needs you.
+
+You know the work and where it gets stuck. I bring experience in reporting, automation and DevOps. Together we can pick a small place to start.
 
 [Discuss your project on LinkedIn](<https://www.linkedin.com/in/mustafahafeez-dev>) [Email me about your project](<mailto:mustafa@mustafahafeez.com?subject=Project%20enquiry>)
 
-### Make reporting repeatable.
+Office-floor sketch
 
-Bring scattered data together and reduce the preparation behind regular reports.
+- **Mustafa:** Why do search clicks and app-store taps look exactly the same?
 
-### Connect the steps between tools.
+- **Bobby:** Let’s trace both charts back to their inputs.
 
-Use APIs and automation to reduce repetitive copying and manual tasks.
+- **Cody:** They’re reading the same data. Give each chart its own source.
 
-### Get a second opinion before you build.
+- **Gary:** Mustafa, can you check the saved report before we use those numbers?
 
-Get help reviewing an existing workflow, planning an integration or assessing an AI idea before committing to a larger build.
+[Meet my AI collaborators](<https://mustafahafeez.com/about/#friends>)
 
-My software engineering work since 2007 spans product development, reporting automation, integrations and customer troubleshooting.
+### Make reporting easier to repeat.
 
-This consultancy is separate from my role at Visokio. We start with your data, the systems you already use and what needs to improve.
+Bring scattered data together so the next report is easier to run.
+
+### Connect your tools.
+
+Use APIs and automation to move data between the tools you already use.
+
+### Try AI on a real task.
+
+If you’re wondering where AI fits into your team’s day, I can help you pick one task, try it with the tools you already use and see whether it helps.
+
+In one of my own Omniscope briefings, two charts with different labels were reading the same data. [See how I checked the report](<https://mustafahafeez.com/blog/ai-reporting-pipeline/>) .
+
+This consultancy is separate from my role at Visokio.
 
 [Explore more Omniscope examples](<https://mustafahafeez.com/about/#omniscope-demos>)
 
@@ -66,7 +80,7 @@ See how an interactive report can present the data. A public product demonstrati
 
 Writing
 
-## Technical notes.
+## Notes from my desk.
 
 [All technical notes](<https://mustafahafeez.com/blog/>)
 

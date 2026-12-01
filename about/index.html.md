@@ -2,7 +2,7 @@ Mustafa Hafeez  Senior software engineer
 
 # My path through *software engineering.*
 
-My software engineering degree at Kingston University included a placement at BusinessObjects. After graduating, I joined Visokio in 2007, progressing from graduate engineer to senior software engineer through work on Omniscope. Since 2025, I’ve also been designing and building Travel Document Vault as an independent app developer.
+I joined Visokio in 2007 after studying software engineering at Kingston University and doing a placement at BusinessObjects. I went from graduate engineer to senior software engineer working on Omniscope. Since 2025, I’ve also been building Travel Document Vault as an independent app developer.
 
 [Explore my work](<https://mustafahafeez.com/about/#work>) [Career & education](<https://mustafahafeez.com/about/#journey>) [Connect on LinkedIn ](<https://www.linkedin.com/in/mustafahafeez-dev>)
 
@@ -13,8 +13,6 @@ Mustafa Hafeez Senior software engineer at Visokio
 Selected work
 
 ## Selected engineering and product work.
-
-Long-term engineering and independent product work.
 
 01
 
@@ -242,11 +240,31 @@ I wrote an internal paper on removing contextual dependencies from unit tests an
 
 My four-year software engineering degree included an industrial placement at BusinessObjects. I was also selected twice as a Java teaching assistant for my programming skills, supporting first-year and second-year programming workshops.
 
+## Friends I read and build with.
+
+Two friends whose writing I recommend are [Steve Spencer](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=about_friends_steve>)  and [Antonio Poggi](<https://antoniopoggi.com/writing/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=about_friends_antonio>) . Steve writes about what he’s building each week. Antonio writes about data, AI and citizen science.
+
+There’s a Round Table at my desk. Only one of us can drink the coffee.
+
+- B
+
+**Bobby** (Claude Code) helps me think through an idea while it’s still on the back of an envelope.
+
+- C
+
+**Cody** (Codex) helps me turn a plan into something I can try.
+
+- G
+
+**Gary** (Google Antigravity) brings a fresh pair of eyes to what we’ve built.
+
+We plan work and personal projects together. Some jobs get a quick huddle. The knotty ones get the big brains.
+
 Contact
 
 ## Let’s talk about your project.
 
-Want help with reporting, automation or an integration? [See how I can help](<https://mustafahafeez.com/#services>) .
+Tell me what you’re working on and which bit keeps getting in the way. [See how I can help](<https://mustafahafeez.com/#services>) .
 
 [Message me on LinkedIn ](<https://www.linkedin.com/in/mustafahafeez-dev>) [Email me about your project](<mailto:mustafa@mustafahafeez.com?subject=Project%20enquiry>)
 
