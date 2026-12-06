@@ -10,7 +10,7 @@
  function status() {
   const node = document.querySelector('[data-consent-status]');
   const decline = document.querySelector('[data-consent="denied"]');
-  if(decline) decline.textContent = read() === 'granted' ? 'Withdraw analytics' : 'Decline analytics';
+  if(decline) decline.textContent = read() === 'granted' ? 'Withdraw analytics' : 'Decline';
   if(node) node.textContent = !enabled ? 'Analytics is off for this site.' : read() === 'granted' ? 'Analytics is allowed. You can withdraw it here.' : 'Analytics is not allowed.';
  }
  function load() {

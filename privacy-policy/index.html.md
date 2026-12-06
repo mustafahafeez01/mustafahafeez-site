@@ -22,7 +22,7 @@ With your consent, I use Google Analytics 4 to understand which pages are read a
 
 Page-view events include the full page URL and referrer so campaign attribution can work. Custom link events include the source page, page section and, for external links, the destination hostname. Contact events omit the contact address. Keep sensitive personal information out of URLs when linking to this site.
 
-The site’s configuration disables Google signals and advertising personalisation. Optional analytics loads after you choose Allow analytics on this site’s production HTTPS domain. Declining leaves optional analytics disabled.
+The site’s configuration disables Google signals and advertising personalisation. Optional analytics loads after you choose Allow on this site’s production HTTPS domain. Declining leaves optional analytics disabled.
 
 Read [how Google uses information from sites that use its services](<https://policies.google.com/technologies/partner-sites>)  and [Google’s privacy policy](<https://policies.google.com/privacy>) .
 

@@ -76,15 +76,17 @@ My work spans software development, automation and infrastructure. I also build 
 
 My friends keep my reading list busy.
 
-Chat over coffee
+### Chat over coffee
+
+Scripted conversation
 
 - **Mustafa:** So, what have you two been working on?
 
-- **Steve:** Hey, Mustafa. I’ve put my latest notes here.
+- **Steve Spencer:** Hey, Mustafa. I’ve put my latest notes here.
 
-- **Antonio:** Thanks for sharing our work, Mustafa. I brought a few notes to go with the coffee.
+- **Antonio Poggi:** Thanks for sharing our work, Mustafa. I brought a few notes to go with the coffee.
 
-### [Steve Spencer · Made this week↗ ](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site>)
+### [Steve Spencer · Made this week](<https://steve-spencer.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site>)
 
 What Steve built, what broke and what he tried next.
 
@@ -100,7 +102,7 @@ Our knowledge assistant can now call in a cleverer AI for a consultation
 
 An agent that sits in on my meetings
 
-### [Antonio Poggi · Writing↗ ](<https://antoniopoggi.com/writing/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site>)
+### [Antonio Poggi · Writing](<https://antoniopoggi.com/writing/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site>)
 
 Omniscope, AI you can check and the air Taranto breathes.
 

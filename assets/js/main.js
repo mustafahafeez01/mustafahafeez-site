@@ -422,17 +422,3 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
  button.addEventListener('click', () => void refresh(true));
  observer?.observe(reading);
 })();
-
-// Each example chat plays once when it comes into view.
-(() => {
- const chat = document.querySelector('[data-chat-entrance]');
- if (!chat || typeof IntersectionObserver !== 'function' ||
-     !matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches) return;
- const threshold = .12;
- const observer = new IntersectionObserver(entries => {
-  if (!entries.some(entry => entry.intersectionRatio >= threshold)) return;
-  observer.disconnect();
-  chat.classList.add('chat-in-view');
- }, {threshold});
- observer.observe(chat);
-})();

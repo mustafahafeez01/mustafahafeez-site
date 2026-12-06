@@ -2,7 +2,7 @@
 
 I’m a senior software engineer. I help teams simplify reporting, connect tools and automate work they still do by hand. I joined Visokio in 2007 and now work on Omniscope. I also build Travel Document Vault independently.
 
-[Get help with automation](<https://mustafahafeez.com/#services>) [Explore my work](<https://mustafahafeez.com/#selected-work>) [Connect on LinkedIn ](<https://www.linkedin.com/in/mustafahafeez-dev>)
+[Get help with AI and automation](<https://mustafahafeez.com/#services>) [Explore my work](<https://mustafahafeez.com/#selected-work>) [Connect on LinkedIn ](<https://www.linkedin.com/in/mustafahafeez-dev>)
 
 ![Mustafa Hafeez](<https://mustafahafeez.com/assets/images/mustafa-hafeez-800.webp>)
 
@@ -43,6 +43,10 @@ Tell me where the work gets stuck. We can start with one report, one integration
 **Why the Round Table?**
 
 The stories of King Arthur and his knights were among my favourites growing up. I liked the idea of making room for different perspectives around one table.
+
+### A reporting conversation
+
+Scripted example
 
 - **Mustafa:** Why do search clicks and app-store taps look exactly the same?
 
