@@ -90,15 +90,21 @@ Scripted conversation
 
 What Steve built, what broke and what he tried next.
 
-- [Made this week, 23-29 November 2026](<https://steve-spencer.com/2026/11/29/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
+- 29 November 2026
+
+[Made this week, 23-29 November 2026](<https://steve-spencer.com/2026/11/29/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
 
 Trying Inkling 2 Mini, a new open model, on my laptop
 
-- [Made this week, 16-22 November 2026](<https://steve-spencer.com/2026/11/22/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
+- 22 November 2026
+
+[Made this week, 16-22 November 2026](<https://steve-spencer.com/2026/11/22/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
 
 Our knowledge assistant can now call in a cleverer AI for a consultation
 
-- [Made this week, 9-15 November 2026](<https://steve-spencer.com/2026/11/15/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
+- 15 November 2026
+
+[Made this week, 9-15 November 2026](<https://steve-spencer.com/2026/11/15/made-this-week/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_steve_site_article>)
 
 An agent that sits in on my meetings
 
@@ -106,23 +112,43 @@ An agent that sits in on my meetings
 
 Omniscope, AI you can check and the air Taranto breathes.
 
-- [An old Android phone becomes a Nest camera recorder](<https://antoniopoggi.com/writing/camsaver-android-nest-recorder/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
+- 1 November 2026
+
+[An old Android phone becomes a Nest camera recorder](<https://antoniopoggi.com/writing/camsaver-android-nest-recorder/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
 
 Reuse an old Android phone to record a Nest camera stream, store motion clips and serve a local gallery. The…
 
-- [Can the world afford AI coding at this pace?](<https://antoniopoggi.com/writing/can-the-world-afford-ai-coding/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
+- 14 September 2026
+
+[Can the world afford AI coding at this pace?](<https://antoniopoggi.com/writing/can-the-world-afford-ai-coding/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
 
 A measured coding-agent session exposed the gap between subscription pricing and list-price inference, then raised a harder question about AI…
 
-- [Il lavoro con PeaceLink sui dati ambientali di Taranto](<https://antoniopoggi.com/it/scritti/peacelink-dati-ambientali-taranto/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
+- 28 July 2026
+
+[Il lavoro con PeaceLink sui dati ambientali di Taranto](<https://antoniopoggi.com/it/scritti/peacelink-dati-ambientali-taranto/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_antonio_site_article>)
 
 Come il lavoro sui dati ambientali di Taranto è diventato un supporto continuativo alle attività civiche e istituzionali di PeaceLink.
 
 ### [Visokio Blogs](<https://visokio.com/blog/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog>)
 
-- Steve Spencer reports that in early tests Qwen4 matched Visokio’s Steady model on coding and questions about internal documents, while generating text at 2 to 3.5 times Steady’s speed on the same lower-cost graphics cards.
+- 7 December 2026
+
+Steve Spencer reports that in early tests Qwen4 matched Visokio’s Steady model on coding and questions about internal documents, while generating text at 2 to 3.5 times Steady’s speed on the same lower-cost graphics cards.
 
 [Qwen4 on our own GPUs: Steady’s judgement at three times the speed](<https://visokio.com/2026/12/07/qwen4-on-our-own-gpus/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog_article>)
+
+- 30 November 2026
+
+Antonio Poggi shows how Omniscope can group survey comments, flag possible duplicate reports and send cases for human review.
+
+[From classifying data to routing workflows with AI decision models in Omniscope](<https://visokio.com/2026/11/30/data-classification-workflow-routing-with-ai-decision-models-in-omniscope/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog_article>)
+
+- 21 November 2026
+
+Steve Spencer describes how colleagues can use Wax to try changes on a private copy of Omniscope and show developers what they want to change.
+
+[The feature request that arrives as a working prototype](<https://visokio.com/2026/11/21/the-feature-request-that-arrives-as-a-working-prototype/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog_article>)
 
 Posts refresh when you reach this section.
 

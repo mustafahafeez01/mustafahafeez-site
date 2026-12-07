@@ -303,6 +303,7 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
  const progress = reading.querySelector('[data-feed-progress]');
  const feeds = [...reading.querySelectorAll('[data-colleague-feed]')];
  const atom = 'http://www.w3.org/2005/Atom';
+ const formatDate = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 
  function feedExcerpt(entry, useLeadHeading) {
   const summary = entry.getElementsByTagNameNS(atom, 'summary')[0];
@@ -342,11 +343,13 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
    }
    if (href.origin !== feedUrl.origin || href.username || href.password || seen.has(href.href)) continue;
    seen.add(href.href);
-   const date = entry.getElementsByTagNameNS(atom, 'published')[0] || entry.getElementsByTagNameNS(atom, 'updated')[0];
-   articles.push({title, href: href.href, date: Date.parse(date?.textContent) || 0, entry});
+   const published = entry.getElementsByTagNameNS(atom, 'published')[0]?.textContent.trim();
+   const updated = entry.getElementsByTagNameNS(atom, 'updated')[0]?.textContent;
+   const publishedAt = Number.isFinite(Date.parse(published)) ? published.match(/^\d{4}-\d{2}-\d{2}(?=T)/)?.[0] : undefined;
+   articles.push({title, href: href.href, date: Date.parse(published ?? updated) || 0, publishedAt, entry});
   }
-  return articles.sort((a, b) => b.date - a.date).slice(0, 3).map(({title, href, entry}) => ({
-   title, href, excerpt: feedExcerpt(entry, feedUrl.hostname === 'steve-spencer.com')
+  return articles.sort((a, b) => b.date - a.date).slice(0, 3).map(({title, href, publishedAt, entry}) => ({
+   title, href, publishedAt, excerpt: feedExcerpt(entry, feedUrl.hostname === 'steve-spencer.com')
   }));
  }
 
@@ -370,6 +373,14 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
    if (!articles.length) throw new Error('Feed has no readable articles');
    const items = articles.map(article => {
     const item = document.createElement('li');
+    if (article.publishedAt) {
+     const metadata = document.createElement('p');
+     const published = document.createElement('time');
+     published.dateTime = article.publishedAt;
+     published.textContent = formatDate.format(new Date(article.publishedAt + 'T00:00:00Z'));
+     metadata.append(published);
+     item.append(metadata);
+    }
     const link = document.createElement('a');
     const address = new URL(article.href);
     const referral = new URL(card.querySelector('h3 a').href).searchParams;
