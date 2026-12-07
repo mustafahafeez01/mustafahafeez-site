@@ -132,21 +132,21 @@ Come il lavoro sui dati ambientali di Taranto è diventato un supporto continuat
 
 ### [Visokio Blogs](<https://visokio.com/blog/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog>)
 
-- 7 December 2026
+- Steve Spencer reports that in early tests Qwen4 matched Visokio’s Steady model on coding and questions about internal documents, while generating text at 2 to 3.5 times Steady’s speed on the same lower-cost graphics cards.
 
-Steve Spencer reports that in early tests Qwen4 matched Visokio’s Steady model on coding and questions about internal documents, while generating text at 2 to 3.5 times Steady’s speed on the same lower-cost graphics cards.
+7 December 2026
 
 [Qwen4 on our own GPUs: Steady’s judgement at three times the speed](<https://visokio.com/2026/12/07/qwen4-on-our-own-gpus/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog_article>)
 
-- 30 November 2026
+- Antonio Poggi shows how Omniscope can group survey comments, flag possible duplicate reports and send cases for human review.
 
-Antonio Poggi shows how Omniscope can group survey comments, flag possible duplicate reports and send cases for human review.
+30 November 2026
 
 [From classifying data to routing workflows with AI decision models in Omniscope](<https://visokio.com/2026/11/30/data-classification-workflow-routing-with-ai-decision-models-in-omniscope/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog_article>)
 
-- 21 November 2026
+- Steve Spencer describes how colleagues can use Wax to try changes on a private copy of Omniscope and show developers what they want to change.
 
-Steve Spencer describes how colleagues can use Wax to try changes on a private copy of Omniscope and show developers what they want to change.
+21 November 2026
 
 [The feature request that arrives as a working prototype](<https://visokio.com/2026/11/21/the-feature-request-that-arrives-as-a-working-prototype/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog_article>)
 
