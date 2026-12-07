@@ -118,8 +118,14 @@ A measured coding-agent session exposed the gap between subscription pricing and
 
 Come il lavoro sui dati ambientali di Taranto è diventato un supporto continuativo alle attività civiche e istituzionali di PeaceLink.
 
+### [Visokio Blogs](<https://visokio.com/blog/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog>)
+
+- Steve Spencer reports that in early tests Qwen4 matched Visokio’s Steady model on coding and questions about internal documents, while generating text at 2 to 3.5 times Steady’s speed on the same lower-cost graphics cards.
+
+[Qwen4 on our own GPUs: Steady’s judgement at three times the speed](<https://visokio.com/2026/12/07/qwen4-on-our-own-gpus/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog_article>)
+
 Posts refresh when you reach this section.
 
-More from the team on the [Visokio blog](<https://visokio.com/blog/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_blog>)  and [LinkedIn](<https://www.linkedin.com/company/visokio/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_linkedin>) .
+More from the Visokio team on [LinkedIn](<https://www.linkedin.com/company/visokio/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=reading_visokio_linkedin>) .
 
 [Read the HTML page](<https://mustafahafeez.com/blog/>)
