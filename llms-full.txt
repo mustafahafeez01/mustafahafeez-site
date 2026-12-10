@@ -32,7 +32,7 @@ By Mustafa Hafeez · 2026-12-10
 
 ## Too many AI windows turned me into a message courier
 
-Running three AI coding tools across my travel\-document app, TDV, and two websites solved one problem and created another\. Coding got quicker, yet my own head felt busier than ever\. I was bouncing between separate desktop apps for Codex, Antigravity and Claude, checking which terminal had finished, pasting context from one window to another and trying to remember which branch held which change\.
+Running several AI coding agents at once solved one problem and created another\. Coding got quicker, yet my own head felt busier than ever\. I was bouncing between separate desktop apps for Codex, Antigravity and Claude, checking which terminal had finished, pasting context from one window to another and trying to remember which branch held which change\.
 
 Each tool could handle a scoped task on its own\. Together, they turned me into a full\-time dispatcher\. By mid\-afternoon I was spending more energy tracking who was waiting on whom than making actual product or engineering decisions\.
 
@@ -44,11 +44,11 @@ An illustration of giving Kay one brief while the specialist agents work behind 
 
 ## One workspace cuts out the tab\-hunting
 
-Switching from scattered desktop apps to one environment changed the daily rhythm before I even added a bot\. Orca is an open\-source desktop IDE built for running coding CLI agents side by side, including Claude Code, Codex and Google's Antigravity CLI, in isolated git worktrees\. Every task gets its own branch, its own checkout on disk and its own terminal pane, so parallel agents do not trample each other's files or force me to stash half\-finished work\.
+Switching from scattered desktop apps to one environment changed the daily rhythm before I even added a bot\. Orca is a free, open\-source desktop app\. It brings the coding agents I already use, including Claude Code, Codex and Google's Antigravity CLI, into one workspace\. I sign in to each agent with its own account or plan\. Every task gets its own branch, its own checkout on disk and its own terminal pane, so parallel agents do not trample each other's files or force me to stash half\-finished work\.
 
 Putting every active session into one sidebar removed a surprising amount of mental noise\. Orca shows when an agent is waiting for input in the sidebar\. It can send a completion notification for a terminal session, while a successful turn in a structured chat marks the tab and workspace as unread\.
 
-The bigger change came from Orca Bots\. In Orca, a bot has its own name, purpose and memory, runs locally on your computer against your signed\-in coding agent plan, takes jobs from chat or external triggers, and waits in Orca whenever it needs a decision\. That gave me a single front door\. I stop opening individual worker tabs for every task and tell Kay what outcome I want across TDV or either website\.
+The bigger change came from Orca Bots\. In Orca, a bot has its own name, purpose and memory, runs locally on your computer against your signed\-in coding agent plan, takes jobs from chat or external triggers, and waits in Orca whenever it needs a decision\. Now I tell Kay what outcome I want in one conversation\.
 
 ## How Kay runs the work behind the scenes
 
@@ -58,9 +58,9 @@ Kay sits in front of those specialist lanes\. When I give Kay a job, he turns it
 
 Every review runs under a strict one\-fix\-round cap\. Galahad lists every issue in one pass, Lancelot fixes them, and one focused re\-check confirms only that those findings are closed\. When a change touches risky or sensitive ground, Merlin inspects it too\. If anything is still blocked after the fix check, Kay stops the loop and brings the problem straight to me\. Without a cap, two well\-meaning agents can happily trade nitpicks for half an hour and burn through context without getting any closer to a merge\.
 
-![Responsibility map showing Mustafa communicating through Kay \(Sir Kay, the Orca project\-manager bot\), which routes tasks to Sir Lancelot \(Codex\), Sir Galahad \(Antigravity\) and Merlin \(Claude\) in isolated git worktrees with a one\-fix\-round review cap and an explicit human approval gate for irreversible actions\.](https://mustafahafeez.com/assets/images/articles/running-ai-agent-team-in-orca/kay-hub-diagram.svg)
+![Responsibility map showing Mustafa communicating through Kay \(Sir Kay, the Orca project\-manager bot\), which routes tasks to Sir Lancelot \(Codex\), Sir Galahad \(Antigravity\) and Merlin \(Claude\) in isolated git worktrees with a one\-fix\-round review cap and an explicit human approval gate for irreversible actions\.](https://mustafahafeez.com/assets/images/articles/running-ai-agent-team-in-orca/kay-hub-diagram-v2.svg)
 
-One conversation at the top keeps supervision simple while specialist agents stay separated in their own git worktrees behind a single human approval boundary\.
+I brief Kay and approve external actions\. Kay routes work to the agents in their own Git worktrees\.
 
 ## Two snags on day one
 
@@ -74,7 +74,7 @@ I also keep two limits in mind\. A handoff is pending until the receiving sessio
 
 ## The decisions that stay with me, even on a phone
 
-Lowering cognitive load never meant handing away judgement\. Kay handles task routing, chasing fixes and summarising results, while every external, irreversible or financial step stays behind an explicit owner gate\. Pushing to a remote repository, deploying, publishing an article, releasing an app build, changing store listings, deleting data, spending money, setting up new credentials or approving legal and privacy wording all wait for my clear yes\.
+Lowering cognitive load never meant handing away judgement\. Kay handles task routing, chasing fixes and summarising results, while every external, irreversible or financial step stays behind an explicit owner gate\. Pushing changes, deploying, publishing, deleting data, spending money and changing credentials all wait for my clear yes\.
 
 Because Orca pairs an iOS and Android mobile companion with the desktop host, those approval gates no longer chain me to my desk\. While sitting in a doctor's waiting room, I can open the mobile app, see which worktree is waiting, read Kay's short question or inspect a diff, and give an answer so work keeps moving without pulling out a laptop\. Orca's mobile docs note two honest constraints worth remembering: the app is still in beta, and it relies on the paired desktop or remote host as the source of truth\. If the host machine sleeps or loses its connection, the phone cannot invent answers on its own\.
 
@@ -94,7 +94,7 @@ Put one coordinator bot between yourself and isolated specialist agents to cut c
 
 ### Does running a project\-manager bot let AI agents push or deploy on their own?
 
-No\. In this setup Kay coordinates scoping, builds and reviews across Lancelot, Galahad and Merlin, while pushing, deploying, publishing, releasing, store actions, deletions, spending and credential changes all wait for an explicit human yes\.
+No\. In this setup Kay coordinates scoping, builds and reviews across Lancelot, Galahad and Merlin, while pushes, deployments, publication, deletions, spending and credential changes all wait for an explicit human yes\.
 
 ### Does Orca's git worktree isolation act as a security sandbox?
 
