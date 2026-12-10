@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 333" width="400" height="333" role="img" aria-labelledby="title desc">
+  <title id="title">How a brief moves through Kay</title>
+  <desc id="desc">Mustafa briefs Kay and gives final approval. Kay routes work to Codex, Antigravity and Claude. Each review has one fix round.</desc>
+  <defs>
+    <linearGradient id="hub" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#3b6357"/>
+      <stop offset="1" stop-color="#233c37"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="333" rx="14" fill="#faf7f0"/>
+  <rect x="1" y="1" width="398" height="351" rx="13" fill="none" stroke="#dcd3c7"/>
+
+  <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+    <text x="200" y="36" fill="#302a25" font-size="23" font-weight="650">Mustafa</text>
+    <text x="200" y="58" fill="#6b6056" font-size="16">Decision owner</text>
+  </g>
+
+  <path d="M164 68C132 80 126 98 149 117" fill="none" stroke="#3c6259" stroke-width="1.5"/>
+  <path d="M251 117C274 98 268 80 236 68" fill="none" stroke="#3c6259" stroke-width="1.5"/>
+  <path d="m146 109 3 8-8-1m102-49-7 1 4 6" fill="none" stroke="#3c6259" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#6b6056">
+    <text x="117" y="95" text-anchor="end">Brief</text>
+    <text x="283" y="95">Approval</text>
+  </g>
+
+  <g fill="none" stroke="#7c9488" stroke-width="1.4">
+    <path d="M200 185v12c0 18-126 17-126 42"/>
+    <path d="M200 185v54"/>
+    <path d="M200 197c0 18 126 17 126 42"/>
+  </g>
+  <circle cx="200" cy="145" r="49" fill="none" stroke="#bd9865" stroke-width="1"/>
+  <circle cx="200" cy="145" r="43.5" fill="url(#hub)"/>
+  <g text-anchor="middle" fill="#fffcf3">
+    <text x="200" y="146" font-family="Georgia, serif" font-size="29" font-weight="bold">Kay</text>
+    <text x="200" y="165" font-family="Arial, Helvetica, sans-serif" font-size="14">Coordinator</text>
+  </g>
+
+  <g fill="#f8f5ef" stroke="#765339" stroke-width="1.4">
+    <circle cx="74" cy="247" r="8"/>
+    <circle cx="200" cy="247" r="8"/>
+    <circle cx="326" cy="247" r="8"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
+    <g fill="#302a25" font-size="21" font-weight="650">
+      <text x="74" y="279">Codex</text>
+      <text x="200" y="279">Antigravity</text>
+      <text x="326" y="279">Claude</text>
+    </g>
+    <text x="200" y="314" fill="#596057" font-size="15">One fix round per review</text>
+  </g>
+</svg>

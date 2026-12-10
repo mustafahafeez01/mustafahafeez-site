@@ -26,13 +26,13 @@ The bigger change came from Orca Bots\. In Orca, a bot has its own name, purpose
 
 ## How Kay runs the work behind the scenes
 
-Talking to one steward only stays calm if the team behind him follows predictable rules\. Mine splits work across three model families so no single agent marks its own homework, and I carry the Round Table theme across the lanes so every role has a clear job\. Sir Lancelot \(Codex\) takes the bulk of implementation and bug fixes in isolated git worktrees\. Sir Galahad \(Antigravity\) writes drafts and runs independent cross\-family reviews on code it did not build\. Merlin \(Claude\) steps in to inspect risky or sensitive changes where an extra pair of eyes matters\.
+Kay coordinates Codex, Antigravity and Claude\. Each agent works in its own Git worktree, and I use a different agent to review a change\.
 
-Kay sits in front of those specialist lanes\. When I give Kay a job, he turns it into a scoped brief with clear boundaries and an acceptance check, routes the build work to Lancelot, and then hands the finished diff to Galahad for review\. That follows the same habit I use when [checking an AI agent's changes](<https://mustafahafeez.com/blog/reviewing-ai-agent-work/>): the agent that writes a change should not be the only one verifying it\.
+When I give Kay a job, he turns it into a brief with clear boundaries and an acceptance check\. He routes the work and hands the finished diff to another agent for review\. That follows the same habit I use when [checking an AI agent's changes](<https://mustafahafeez.com/blog/reviewing-ai-agent-work/>): the agent that writes a change should not be the only one verifying it\.
 
-Every review runs under a strict one\-fix\-round cap\. Galahad lists every issue in one pass, Lancelot fixes them, and one focused re\-check confirms only that those findings are closed\. When a change touches risky or sensitive ground, Merlin inspects it too\. If anything is still blocked after the fix check, Kay stops the loop and brings the problem straight to me\. Without a cap, two well\-meaning agents can happily trade nitpicks for half an hour and burn through context without getting any closer to a merge\.
+The reviewer lists the issues in one pass\. The agent that made the change gets one round to fix them, and a focused re\-check confirms whether those findings are closed\. If anything is still blocked, Kay stops and brings it to me\. That keeps the review from turning into an extended exchange over small details\.
 
-![Responsibility map showing Mustafa communicating through Kay \(Sir Kay, the Orca project\-manager bot\), which routes tasks to Sir Lancelot \(Codex\), Sir Galahad \(Antigravity\) and Merlin \(Claude\) in isolated git worktrees with a one\-fix\-round review cap and an explicit human approval gate for irreversible actions\.](https://mustafahafeez.com/assets/images/articles/running-ai-agent-team-in-orca/kay-hub-diagram-v2.svg)
+![Mustafa sends a brief to Kay, who routes work to Codex, Antigravity and Claude\. Approval decisions return to Mustafa\.](https://mustafahafeez.com/assets/images/articles/running-ai-agent-team-in-orca/kay-workflow-v3.svg)
 
 I brief Kay and approve external actions\. Kay routes work to the agents in their own Git worktrees\.
 
@@ -68,7 +68,7 @@ Put one coordinator bot between yourself and isolated specialist agents to cut c
 
 ### Does running a project\-manager bot let AI agents push or deploy on their own?
 
-No\. In this setup Kay coordinates scoping, builds and reviews across Lancelot, Galahad and Merlin, while pushes, deployments, publication, deletions, spending and credential changes all wait for an explicit human yes\.
+No\. In this setup Kay coordinates scoping, builds and reviews across the coding agents, while pushes, deployments, publication, deletions, spending and credential changes all wait for an explicit human yes\.
 
 ### Does Orca's git worktree isolation act as a security sandbox?
 
