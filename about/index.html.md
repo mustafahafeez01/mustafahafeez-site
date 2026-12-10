@@ -48,6 +48,10 @@ Inside Omniscope Product demo
 
 From a question to a report.
 
+#### [Omniscope Data Stories](<https://visokio.com/data-stories/from-raw-data-to-interactive-data-stories-gallery.html?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=about_demo_data_stories>)
+
+Explore interactive reports built in Omniscope, with datasets, workflows and calculations you can inspect.
+
 Insight Explorer
 
 [
@@ -152,7 +156,7 @@ One less thing to worry about.
 
 Passports, visas and IDs, organised on your phone with expiry reminders.
 
-[App Store](<https://apps.apple.com/app/apple-store/id6757014877?pt=128401792&ct=personal_website&mt=8>) [Google Play](<https://play.google.com/store/apps/details?id=com.mustafahafeez.traveldocumentvault&utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=work_tdv_google_play&referrer=utm_source%3Dmustafa_hafeez%26utm_medium%3Dreferral%26utm_campaign%3Dpersonal_website%26utm_content%3Dwork_tdv_google_play>)
+[App Store](<https://apps.apple.com/app/apple-store/id6757014877?pt=128401792&ct=personal_website&mt=8>) [Google Play](<https://play.google.com/store/apps/details?id=com.mustafahafeez.traveldocumentvault&utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=work_tdv_google_play&referrer=utm_source%3Dmustafa_hafeez%26utm_medium%3Dreferral%26utm_campaign%3Dpersonal_website%26utm_content%3Dwork_tdv_google_play>) [Website](<https://traveldocumentvault.com/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=work_tdv_website>)
 
 My role
 
