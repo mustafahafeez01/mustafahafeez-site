@@ -48,7 +48,7 @@ Inside Omniscope Product demo
 
 From a question to a report.
 
-#### [Omniscope Data Stories](<https://visokio.com/data-stories/from-raw-data-to-interactive-data-stories-gallery.html?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=about_demo_data_stories>)
+#### [Omniscope Data Stories](<https://visokio.com/data-stories/from-raw-data-to-interactive-data-stories-gallery.html>)
 
 Explore interactive reports built in Omniscope, with datasets, workflows and calculations you can inspect.
 

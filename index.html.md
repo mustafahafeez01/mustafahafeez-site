@@ -74,7 +74,7 @@ In one of my own Omniscope briefings, two charts with different labels were read
 
 This consultancy is separate from my role at Visokio.
 
-[Explore more Omniscope examples](<https://mustafahafeez.com/about/#omniscope-demos>)
+[Explore Visokio’s data stories](<https://visokio.com/data-stories/from-raw-data-to-interactive-data-stories-gallery.html>)
 
 The workflow
 
