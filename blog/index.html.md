@@ -20,6 +20,12 @@ My Omniscope briefing gave search clicks and app-store link taps a chart each. B
 
 ## More technical notes
 
+Agent engineering 10 December 2026 8 min read
+
+### [One person to talk to, not five AI terminals](<https://mustafahafeez.com/blog/running-ai-agent-team-in-orca/>)
+
+Juggling Codex, Antigravity and Claude drained my attention. Putting one Orca project-manager bot in front cut the noise while keeping approval gates.
+
 AI-assisted development 1 December 2026 2 min read
 
 ### [When a warning moves the page](<https://mustafahafeez.com/blog/when-a-warning-moves-the-page/>)

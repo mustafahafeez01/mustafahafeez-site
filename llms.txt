@@ -14,6 +14,7 @@ Mustafa joined Visokio in 2007 and is now a senior software engineer working on 
 - [Terms of use](https://mustafahafeez.com/terms-of-use/index.html.md)
 
 ## Published articles
+- [One person to talk to, not five AI terminals](https://mustafahafeez.com/blog/running-ai-agent-team-in-orca/index.html.md): Juggling Codex, Antigravity and Claude drained my attention. Putting one Orca project-manager bot in front cut the noise while keeping approval gates.
 - [When a warning moves the page](https://mustafahafeez.com/blog/when-a-warning-moves-the-page/index.html.md): An Omniscope warning made the welcome page jump. Trying the fixes showed why “stop the page moving” was only the start of the requirement.
 - [When a missing day looks like zero](https://mustafahafeez.com/blog/when-a-missing-day-looks-like-zero/index.html.md): One day of website traffic was missing from my daily briefing. Here’s how I checked the recovery and how to tell a reported zero from a gap in your own data.
 - [Why I use Google Secret Manager for reporting](https://mustafahafeez.com/blog/reporting-credentials-google-secret-manager/index.html.md): A daily reporting job needs permission to read its figures. I use Google Secret Manager to control access, then check the numbers separately.

@@ -110,8 +110,8 @@ My Omniscope briefing gave search clicks and app-store link taps a chart each. B
 
 Latest article
 
-### [When a warning moves the page](<https://mustafahafeez.com/blog/when-a-warning-moves-the-page/>)
+### [One person to talk to, not five AI terminals](<https://mustafahafeez.com/blog/running-ai-agent-team-in-orca/>)
 
-1 December 2026
+10 December 2026
 
 [Read the HTML page](<https://mustafahafeez.com/>)
