@@ -9,7 +9,6 @@
   </defs>
 
   <rect width="400" height="333" rx="14" fill="#faf7f0"/>
-  <rect x="1" y="1" width="398" height="351" rx="13" fill="none" stroke="#dcd3c7"/>
 
   <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
     <text x="200" y="36" fill="#302a25" font-size="23" font-weight="650">Mustafa</text>

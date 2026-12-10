@@ -32,7 +32,7 @@ When I give Kay a job, he turns it into a brief with clear boundaries and an acc
 
 The reviewer lists the issues in one pass\. The agent that made the change gets one round to fix them, and a focused re\-check confirms whether those findings are closed\. If anything is still blocked, Kay stops and brings it to me\. That keeps the review from turning into an extended exchange over small details\.
 
-![Mustafa sends a brief to Kay, who routes work to Codex, Antigravity and Claude\. Approval decisions return to Mustafa\.](https://mustafahafeez.com/assets/images/articles/running-ai-agent-team-in-orca/kay-workflow-v3.svg)
+![Mustafa sends a brief to Kay, who routes work to Codex, Antigravity and Claude\. Approval decisions return to Mustafa\.](https://mustafahafeez.com/assets/images/articles/running-ai-agent-team-in-orca/kay-workflow-v4.svg)
 
 I brief Kay and approve external actions\. Kay routes work to the agents in their own Git worktrees\.
 
