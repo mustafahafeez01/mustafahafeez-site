@@ -259,14 +259,87 @@ document.querySelectorAll('[data-code-example]').forEach(panel => {
 // Keep keyboard focus clear of the non-modal fixed analytics choice notice.
 (() => {
  if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') return;
+ const rail = document.querySelector('.reader-toc');
+ const privacy = document.querySelector('#privacy');
+ const roomForFlow = window.matchMedia('(min-height: 480px)');
+ const noticeBox = () => privacy?.matches('.privacy-prompt[open]') && privacy.getClientRects()[0];
+ const outline = 7; // The 2px outline extends 5px beyond the control.
+ const clearRailFocus = (target, notice) => {
+  const rect = target.getBoundingClientRect();
+  const top = Math.max(0, document.querySelector('.writing-header')?.getBoundingClientRect().bottom ?? 0) + outline + 1;
+  const bottom = notice ? notice.top - 12 : document.documentElement.clientHeight - outline - 1;
+  const offset = rect.top < top ? rect.top - top : Math.max(0, rect.bottom - bottom);
+  // Cancel a pending native focus scroll even when the target is already clear.
+  window.scrollBy({top: offset, behavior: 'instant'});
+ };
+ if (rail && typeof ResizeObserver === 'function') {
+  const details = rail.querySelector('details');
+  const summary = details.querySelector('summary');
+  const lastLink = details.querySelector('li:last-child a');
+  const update = () => {
+   if (!roomForFlow.matches) {
+    rail.classList.remove('is-sticky');
+    return;
+   }
+   const inset = parseFloat(getComputedStyle(rail).getPropertyValue('--reader-toc-inset'));
+   const notice = noticeBox();
+   const bottom = notice ? notice.top : document.documentElement.clientHeight;
+   const lastItem = details.open && lastLink ? lastLink : summary;
+   const box = rail.getClientRects()[0];
+   const fits = box && inset + lastItem.getBoundingClientRect().bottom - box.top + outline + 1 <= bottom;
+   const wasSticky = rail.classList.contains('is-sticky');
+   rail.classList.toggle('is-sticky', Boolean(fits));
+   const focused = document.activeElement;
+   if (wasSticky && !fits && box && rail.contains(focused) && focused.matches(':focus-visible')) {
+    clearRailFocus(focused, notice);
+   }
+  };
+  const observer = new ResizeObserver(update);
+  observer.observe(details);
+  if (privacy) observer.observe(privacy);
+  window.addEventListener('resize', update);
+  details.addEventListener('toggle', update);
+  update();
+ }
+
+ // Keep the rail still between pointer down and up when switching links after Tab.
+ document.querySelectorAll('.reader-toc').forEach(rail => {
+  rail.addEventListener('focusin', event => {
+   if (event.target.matches(':focus-visible')) rail.dataset.keyboardRail = '';
+  });
+  rail.addEventListener('focusout', event => {
+   if (!rail.contains(event.relatedTarget)) delete rail.dataset.keyboardRail;
+  });
+ });
  document.addEventListener('focusin', event => {
   window.requestAnimationFrame(() => {
-   const notice = document.querySelector('#privacy.privacy-prompt[open]');
    const target = event.target;
-   if (!notice || !notice.getClientRects().length || notice.contains(target) || !target?.getBoundingClientRect) return;
+   if (target !== document.activeElement || !target?.getBoundingClientRect ||
+       privacy?.contains(target) || target.closest('header, .writing-skip')) return;
+   const inRail = rail?.contains(target);
+   const visibleFocus = target.matches(':focus-visible');
+   // A link must stay beneath the pointer until release.
+   if (inRail && !visibleFocus) return;
+   const notice = noticeBox();
+   if (roomForFlow.matches && visibleFocus && (inRail || rail?.contains(event.relatedTarget))) {
+    clearRailFocus(target, notice);
+    return;
+   }
+   if (!notice) return;
    const rect = target.getBoundingClientRect();
-   const limit = notice.getBoundingClientRect().top - 12;
-   if (rect.bottom > limit) window.scrollBy({top: rect.bottom - limit, behavior: 'instant'});
+   const top = Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0);
+   const bottom = notice.top;
+   const spare = bottom - top - rect.height;
+   // Share scarce room between both edges. For oversized targets keep the
+   // native position if the target already fills the visible area.
+   const gap = Math.min(12, Math.max(0, Math.floor(spare / 2)));
+   const alignTop = rect.top - top - gap;
+   const alignBottom = rect.bottom - bottom + gap;
+   // Scroll only to the nearest edge, rounding outwards for fractional pixels.
+   const lower = Math.min(alignTop, alignBottom);
+   const upper = Math.max(alignTop, alignBottom);
+   const delta = lower > 0 ? Math.ceil(lower) : upper < 0 ? Math.floor(upper) : 0;
+   if (delta) window.scrollBy({top: delta, behavior: 'instant'});
   });
  });
 })();
