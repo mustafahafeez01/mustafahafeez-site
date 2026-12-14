@@ -22,6 +22,8 @@ I’ve developed the process with AI agents as the app has grown\. Reviews have 
 
 A useful addition explains what evidence would settle the question\. “Check the error handling” leaves a lot to interpretation\. Asking for the failure condition, the message shown and the route back to a usable state gives the review something concrete to examine\.
 
+In the [tour warning case](<https://mustafahafeez.com/blog/when-a-warning-moves-the-page/>), checking that the page stayed still and the warning was visible could miss the product tour pointer landing on the warning icon\.
+
 There is a maintenance cost here\. A growing checklist can become repetitive or stop matching the product\. I need to review the requirements too, particularly when a feature changes the assumptions behind an earlier check\.
 
 ## Test data must separate the right answer from a plausible one

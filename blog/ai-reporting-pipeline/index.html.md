@@ -44,6 +44,8 @@ The planned daily flow, from collection to an answer I can check\.
 
 My rule now is to check the measure, source and reporting dates, then compare the plotted values with the source rows\. I’d apply that rule in any reporting tool\. Omniscope gives me a place to inspect the preparation and charts together\.
 
+The [missing\-day example](<https://mustafahafeez.com/blog/when-a-missing-day-looks-like-zero/>) shows why I check whether an input is missing before interpreting a zero\.
+
 My next test is to ask [Insight Explorer](<https://visokio.com/omniscope-insight-explorer/?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=ai_reporting_insight_explorer>) which measure changed and how much of the period each feed covers\. I’d open [Explain query](<https://help.visokio.com/support/solutions/articles/42000116042-explore-data-with-natural-language-the-data-q-a-view-in-omniscope?utm_source=mustafa_hafeez&utm_medium=referral&utm_campaign=personal_website&utm_content=ai_reporting_qa#Inspecting-the-query-behind-a-result>) to inspect the source, filters and returned rows, then compare the answer with the data\.
 
 If search clicks rise and store\-link taps fall, I’d check which landing pages gained traffic\. If a page attracted relevant searches and few readers tapped through, I’d test a clearer route to the app from that page\. I’d keep any unreported store day pending\.
